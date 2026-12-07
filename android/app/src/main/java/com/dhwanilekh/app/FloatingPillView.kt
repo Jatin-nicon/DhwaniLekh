@@ -38,6 +38,7 @@ class FloatingPillView(
     private val onCloseClicked: () -> Unit,
     private val onDragDelta: (dx: Int, dy: Int) -> Unit,
     private val onMeasuredSizeChange: (widthPx: Int, heightPx: Int) -> Unit,
+    private val onStateChanged: (PillState) -> Unit = {},
 ) : View(context) {
 
     private val density = resources.displayMetrics.density
@@ -139,10 +140,12 @@ class FloatingPillView(
                     statusMessage = ""
                     updateExpansionAnimation()
                     invalidate()
+                    onStateChanged(PillState.IDLE)
                 }
                 autoResetRunnable = r
                 uiHandler.postDelayed(r, delay)
             }
+            onStateChanged(newState)
             invalidate()
         }
     }

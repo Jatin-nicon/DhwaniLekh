@@ -107,6 +107,33 @@
                         app:strokeColor="@color/accent_sky" />
                 </LinearLayout>
 
+                <!-- Accessibility Permission (Auto-Show & Direct Paste) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtAccessibilityStatus"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Auto-Show &amp; Direct Paste: Checking..."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnGrantAccessibility"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Enable"
+                        android:textColor="@color/accent_sky"
+                        app:strokeColor="@color/accent_sky" />
+                </LinearLayout>
+
                 <!-- Android 13+ Restricted Settings Helper -->
                 <LinearLayout
                     android:id="@+id/boxRestrictedHint"
@@ -130,7 +157,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Android blocks overlay for sideloaded APKs by default:\n1. Tap Open App Info below\n2. Tap ⋮ (top-right) → Allow restricted settings\n3. Return here and tap Allow above"
+                        android:text="Android blocks overlay &amp; accessibility for sideloaded APKs by default:\n1. Tap Open App Info below\n2. Tap ⋮ (top-right) → Allow restricted settings\n3. Return here and enable Overlay &amp; Auto-Show above"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
 
@@ -290,7 +317,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Tap the floating pill in any app to speak, tap again to transcribe and copy to clipboard. Long-press or expand to close."
+                    android:text="Once started, the pill appears automatically whenever you tap a text box and pastes dictated text directly inside. Long-press to expand and tap × to close."
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
@@ -333,7 +360,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Last Dictation (Auto-Copied)"
+                        android:text="Last Dictation (Auto-Pasted)"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -363,7 +390,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:background="@color/bg_dark"
-                    android:hint="Tap here and paste to test..."
+                    android:hint="Tap here to see the pill appear and test dictation..."
                     android:minLines="2"
                     android:padding="12dp"
                     android:textColor="@color/text_primary"

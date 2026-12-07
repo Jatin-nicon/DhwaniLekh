@@ -1,4 +1,6 @@
 <resources>
     <string name="app_name">DhwaniLekh</string>
     <string name="app_subtitle">Offline On-Device Voice Dictation</string>
+    <string name="accessibility_service_label">DhwaniLekh Auto-Show &amp; Direct Paste</string>
+    <string name="accessibility_service_description">Detects when a text input field is focused to show the floating DhwaniLekh dictation pill and pastes transcribed text directly into the active field.</string>
 </resources>

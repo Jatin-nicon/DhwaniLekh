@@ -30,10 +30,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var txtMicStatus: TextView
     private lateinit var txtOverlayStatus: TextView
     private lateinit var txtNotifStatus: TextView
+    private lateinit var txtAccessibilityStatus: TextView
     private lateinit var rowNotificationPerm: View
     private lateinit var btnGrantMic: Button
     private lateinit var btnGrantOverlay: Button
     private lateinit var btnGrantNotif: Button
+    private lateinit var btnGrantAccessibility: Button
     private lateinit var boxRestrictedHint: View
     private lateinit var btnOpenAppInfo: Button
 
@@ -73,10 +75,12 @@ class MainActivity : AppCompatActivity() {
         txtMicStatus = findViewById(R.id.txtMicStatus)
         txtOverlayStatus = findViewById(R.id.txtOverlayStatus)
         txtNotifStatus = findViewById(R.id.txtNotifStatus)
+        txtAccessibilityStatus = findViewById(R.id.txtAccessibilityStatus)
         rowNotificationPerm = findViewById(R.id.rowNotificationPerm)
         btnGrantMic = findViewById(R.id.btnGrantMic)
         btnGrantOverlay = findViewById(R.id.btnGrantOverlay)
         btnGrantNotif = findViewById(R.id.btnGrantNotif)
+        btnGrantAccessibility = findViewById(R.id.btnGrantAccessibility)
         boxRestrictedHint = findViewById(R.id.boxRestrictedHint)
         btnOpenAppInfo = findViewById(R.id.btnOpenAppInfo)
 
@@ -140,6 +144,10 @@ class MainActivity : AppCompatActivity() {
                 Uri.parse("package:$packageName"),
             )
             startActivity(intent)
+        }
+
+        btnGrantAccessibility.setOnClickListener {
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -237,6 +245,16 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            if (!DhwaniLekhAccessibilityService.isEnabledInSettings(this)) {
+                Toast.makeText(
+                    this,
+                    "Please enable DhwaniLekh in Accessibility for auto-show & direct paste.",
+                    Toast.LENGTH_LONG,
+                ).show()
+                btnGrantAccessibility.performClick()
+                return@setOnClickListener
+            }
+
             val modelId = ModelManager.getSelectedModelId(this)
             if (!ModelManager.isModelDownloaded(this, modelId)) {
                 Toast.makeText(this, "Please download an offline Whisper model first.", Toast.LENGTH_LONG).show()
@@ -283,8 +301,20 @@ class MainActivity : AppCompatActivity() {
         txtOverlayStatus.setTextColor(getColor(if (overlayOk) R.color.accent_green else R.color.accent_amber))
         btnGrantOverlay.isEnabled = !overlayOk
         btnGrantOverlay.text = if (overlayOk) "Allowed" else "Allow"
+
+        val a11yOk = DhwaniLekhAccessibilityService.isEnabledInSettings(this)
+        txtAccessibilityStatus.text =
+            if (a11yOk) "Auto-Show & Direct Paste: Enabled" else "Auto-Show & Direct Paste: Required"
+        txtAccessibilityStatus.setTextColor(getColor(if (a11yOk) R.color.accent_green else R.color.accent_amber))
+        btnGrantAccessibility.isEnabled = !a11yOk
+        btnGrantAccessibility.text = if (a11yOk) "Enabled" else "Enable"
+
         boxRestrictedHint.visibility =
-            if (!overlayOk && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) View.VISIBLE else View.GONE
+            if ((!overlayOk || !a11yOk) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                View.VISIBLE
+            } else {
+                View.GONE
+            }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val notifOk = hasNotifPermission()

@@ -69,9 +69,9 @@ Anyone can run DhwaniLekh without installing Python:
 ### Option 2: Android App (`.apk`, Offline Whisper + Floating Pill)
 
 1. Download **`DhwaniLekh-...-android.apk`** from **[GitHub Releases](https://github.com/Jatin-nicon/DhwaniLekh/releases)** and install it on your Android device.
-2. Open **DhwaniLekh**, grant **Microphone**, **Display over other apps**, and **Notifications** permissions, and tap **Download Offline Model** once (e.g., *Tiny English ~112 MB*).
-   - *Android 13+ Restricted Settings note*: If Android shows *"App was denied access"*, tap **Open App Info** in DhwaniLekh → tap **`⋮`** (top-right) → **Allow restricted settings**, then come back and tap **Allow** on Floating Overlay.
-3. Tap **Start Floating Pill** — tap the floating pill in any app to speak, tap again to transcribe offline and copy to clipboard for pasting! (Long-press the pill to expand and tap `×` to close, or tap **Stop Pill** in the notification.)
+2. Open **DhwaniLekh**, grant **Microphone**, **Display over other apps**, **Notifications**, and **Auto-Show & Direct Paste (Accessibility)**, then tap **Download Offline Model** once (e.g., *Tiny English ~112 MB*).
+   - *Android 13+ Restricted Settings note*: If Android shows *"App was denied access"*, tap **Open App Info** in DhwaniLekh → tap **`⋮`** (top-right) → **Allow restricted settings**, then come back and enable **Floating Overlay** and **Auto-Show & Direct Paste**.
+3. Tap **Start Floating Pill** — the pill automatically appears only when a text box is focused, and pastes your spoken text directly inside the active field! (Long-press the pill to expand and tap `×` to close, or tap **Stop Pill** in the notification.)
 
 > **Building the `.apk` from source:**
 > ```powershell

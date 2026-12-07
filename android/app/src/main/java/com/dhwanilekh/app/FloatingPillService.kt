@@ -15,6 +15,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.view.Gravity
+import android.view.View
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
@@ -35,6 +36,13 @@ class FloatingPillService : Service() {
         @Volatile
         var isRunning: Boolean = false
             private set
+
+        @Volatile
+        private var activeService: FloatingPillService? = null
+
+        fun updateInputVisibility(active: Boolean) {
+            activeService?.setInputActive(active)
+        }
     }
 
     private lateinit var windowManager: WindowManager
@@ -47,6 +55,12 @@ class FloatingPillService : Service() {
     private val isProcessing = AtomicBoolean(false)
     private val mainHandler = Handler(Looper.getMainLooper())
 
+    @Volatile
+    private var currentPillState: PillState = PillState.IDLE
+
+    @Volatile
+    private var inputFieldActive: Boolean = true
+
     private var anchorCenterX: Int = 0
     private var anchorBottomY: Int = 0
 
@@ -55,6 +69,7 @@ class FloatingPillService : Service() {
     override fun onCreate() {
         super.onCreate()
         isRunning = true
+        activeService = this
         createNotificationChannel()
         startForeground(NOTIFICATION_ID, buildNotification())
 
@@ -82,6 +97,10 @@ class FloatingPillService : Service() {
             onCloseClicked = { stopSelf() },
             onDragDelta = { dx, dy -> moveOverlayBy(dx, dy) },
             onMeasuredSizeChange = { newW, newH -> updateOverlaySize(newW, newH) },
+            onStateChanged = { newState ->
+                currentPillState = newState
+                refreshVisibility()
+            },
         )
         pillView = view
 
@@ -102,7 +121,38 @@ class FloatingPillService : Service() {
         }
         layoutParams = params
 
+        val a11y = DhwaniLekhAccessibilityService.instance
+        if (a11y != null) {
+            a11y.evaluateInputFocus()
+            inputFieldActive = DhwaniLekhAccessibilityService.isTextInputActive
+        } else {
+            inputFieldActive = true
+        }
+
         windowManager.addView(view, params)
+        refreshVisibility()
+    }
+
+    private fun setInputActive(active: Boolean) {
+        mainHandler.post {
+            inputFieldActive = active
+            refreshVisibility()
+        }
+    }
+
+    private fun refreshVisibility() {
+        val view = pillView ?: return
+        val a11yRunning = DhwaniLekhAccessibilityService.instance != null
+        val shouldShow = !a11yRunning ||
+            inputFieldActive ||
+            currentPillState != PillState.IDLE ||
+            audioCapture.isRecording ||
+            isProcessing.get()
+
+        val targetVisibility = if (shouldShow) View.VISIBLE else View.GONE
+        if (view.visibility != targetVisibility) {
+            view.visibility = targetVisibility
+        }
     }
 
     private fun moveOverlayBy(dx: Int, dy: Int) {
@@ -200,8 +250,7 @@ class FloatingPillService : Service() {
                 }
 
                 val cleanText = TextCleaner.clean(rawText)
-                copyToClipboardAndNotify(cleanText)
-                pillView?.setState(PillState.DONE, "Copied!")
+                deliverText(cleanText)
             } catch (t: Throwable) {
                 pillView?.setState(PillState.ERROR, "Error")
                 mainHandler.post {
@@ -217,12 +266,22 @@ class FloatingPillService : Service() {
         }
     }
 
-    private fun copyToClipboardAndNotify(text: String) {
+    private fun deliverText(text: String) {
         ModelManager.setLastDictation(this, text)
         mainHandler.post {
-            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            clipboard.setPrimaryClip(ClipData.newPlainText("DhwaniLekh Dictation", text))
-            Toast.makeText(this, "Copied! Paste anywhere", Toast.LENGTH_SHORT).show()
+            val pastedDirectly = DhwaniLekhAccessibilityService.instance?.insertTextDirectly(text) == true
+            if (pastedDirectly) {
+                pillView?.setState(PillState.DONE, "Pasted!")
+            } else {
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                clipboard.setPrimaryClip(ClipData.newPlainText("DhwaniLekh Dictation", text))
+                pillView?.setState(PillState.DONE, "Copied!")
+                Toast.makeText(
+                    this,
+                    "Copied! Enable Accessibility for direct auto-paste.",
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }
 
             val updateIntent = Intent(ACTION_DICTATION_RESULT).apply {
                 setPackage(packageName)
@@ -239,7 +298,7 @@ class FloatingPillService : Service() {
                 "DhwaniLekh Floating Pill",
                 NotificationManager.IMPORTANCE_LOW,
             ).apply {
-                description = "Keeps the DhwaniLekh offline dictation pill active"
+                description = "Shows the DhwaniLekh dictation pill when a text field is focused"
             }
             val nm = getSystemService(NotificationManager::class.java)
             nm.createNotificationChannel(channel)
@@ -263,7 +322,7 @@ class FloatingPillService : Service() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setContentTitle("DhwaniLekh is active")
-            .setContentText("Tap the floating pill to dictate offline")
+            .setContentText("Pill appears automatically when typing")
             .setContentIntent(openAppIntent)
             .addAction(0, "Stop Pill", stopIntent)
             .setOngoing(true)
@@ -272,6 +331,7 @@ class FloatingPillService : Service() {
 
     override fun onDestroy() {
         isRunning = false
+        activeService = null
         try {
             if (audioCapture.isRecording) {
                 audioCapture.stop()

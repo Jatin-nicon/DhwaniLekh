@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.3.0] - 2026-12-07
+
+### Added
+- Android **Auto-Show on Text Focus**: Added `DhwaniLekhAccessibilityService` so the floating pill automatically appears only when an editable text field is focused (or the keyboard is active) and hides when idle outside text fields.
+- Android **Direct Paste into Active App**: Transcribed text is now pasted directly into the focused text field (`ACTION_PASTE` with cursor-splice `ACTION_SET_TEXT` fallback), matching the Windows experience while keeping clipboard fallback if needed.
+- Added **Auto-Show & Direct Paste (Accessibility)** setup row in `MainActivity` and unit tests (`TextSpliceTest`).
+
+---
+
 ## [0.2.1] - 2026-12-07
 
 ### Added

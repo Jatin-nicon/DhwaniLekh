@@ -31,12 +31,14 @@ DhwaniLekh gives you a Wispr Flow-style dictation experience without cloud uploa
 
 ### Android App (`DhwaniLekh.apk`)
 1. Download **`DhwaniLekh-<version>-android.apk`** from [GitHub Releases](https://github.com/Jatin-nicon/DhwaniLekh/releases) and install it.
-2. Open **DhwaniLekh** and grant the three setup items:
+2. Open **DhwaniLekh** and grant the setup items:
    - **Microphone** (`RECORD_AUDIO`)
-   - **Floating Overlay** (`Display over other apps`) — *Android 13+ note*: if Android shows **"App was denied access"**, tap **Open App Info** inside DhwaniLekh → **`⋮`** (top-right) → **Allow restricted settings**, then tap **Allow** again.
+   - **Floating Overlay** (`Display over other apps`)
    - **Notifications** (keeps the background mic service alive)
+   - **Auto-Show & Direct Paste** (Accessibility service — shows the pill only when a text field is focused and pastes directly into it)
+   - *Android 13+ note*: if Android shows **"App was denied access"**, tap **Open App Info** inside DhwaniLekh → **`⋮`** (top-right) → **Allow restricted settings**, then enable Overlay and Accessibility.
 3. Choose an offline Whisper model (*Tiny English ~112 MB*, *Tiny Multilingual ~110 MB*, or *Base English ~198 MB*) and tap **Download Offline Model** once.
-4. Tap **Start Floating Pill** — switch to any app (WhatsApp, Gmail, Chrome, Notes), tap the pill to speak, tap again to transcribe offline and auto-copy to your clipboard, then paste anywhere.
+4. Tap **Start Floating Pill** — switch to any app (WhatsApp, Gmail, Chrome, Notes). Whenever you tap a text box, the floating pill appears automatically; tap it to speak, tap again to transcribe offline and paste directly into the field!
 5. **To close the pill on Android**: Long-press the pill to expand it and tap **`×`**, tap **Stop Pill** in the notification, or tap **Stop Floating Pill** inside the app.
 
 ---

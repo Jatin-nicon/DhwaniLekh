@@ -77,13 +77,13 @@
 
     <main class="docs-main">
       <div class="doc-intro">
-        <p class="meta-line">v0.2.1 · MIT License · Windows &amp; Android</p>
+        <p class="meta-line">v0.3.0 · MIT License · Windows &amp; Android</p>
         <h1>DhwaniLekh <span style="font-weight: 400; color: var(--muted);">(ध्वनिलेख)</span></h1>
         <p class="lead">
           Local-first, open-source voice-to-text dictation. Press a hotkey or tap the floating pill, speak naturally, and insert cleaned text — with zero cloud uploads or subscriptions.
         </p>
         <div class="actions-row">
-          <a class="btn btn-primary" href="https://github.com/Jatin-nicon/DhwaniLekh/releases">Download v0.2.1</a>
+          <a class="btn btn-primary" href="https://github.com/Jatin-nicon/DhwaniLekh/releases">Download v0.3.0</a>
           <a class="btn btn-secondary" href="#dev-setup">Run from Source</a>
           <a class="btn btn-secondary" href="view.html?doc=ARCHITECTURE.md">Read Architecture</a>
         </div>
@@ -114,7 +114,7 @@
       <section id="windows-app" class="doc-section" tabindex="-1">
         <h2>2. Windows Desktop App (.exe)</h2>
         <p>
-          End users can run DhwaniLekh without installing Python by downloading <code>DhwaniLekh-Setup-0.2.1-windows-x64.exe</code> or <code>DhwaniLekh-0.2.1-windows-x64-portable.zip</code> from <a href="https://github.com/Jatin-nicon/DhwaniLekh/releases">GitHub Releases</a>.
+          End users can run DhwaniLekh without installing Python by downloading <code>DhwaniLekh-Setup-0.3.0-windows-x64.exe</code> or <code>DhwaniLekh-0.3.0-windows-x64-portable.zip</code> from <a href="https://github.com/Jatin-nicon/DhwaniLekh/releases">GitHub Releases</a>.
         </p>
 
         <div class="pill-showcase" aria-label="Interactive floating pill state preview">
@@ -154,10 +154,10 @@
           The Android companion lives in <code>android/</code> and is written natively in Kotlin using <code>sherpa-onnx</code>.
         </p>
         <ol>
-          <li>Install <code>DhwaniLekh-0.2.1-android.apk</code> from <a href="https://github.com/Jatin-nicon/DhwaniLekh/releases">GitHub Releases</a>.</li>
-          <li>Open DhwaniLekh and grant <strong>Microphone</strong>, <strong>Display over other apps</strong>, and <strong>Notifications</strong>. <em>(On Android 13+, if overlay shows "App was denied access", tap <strong>Open App Info</strong> inside DhwaniLekh → <strong>⋮</strong> → <strong>Allow restricted settings</strong>, then return and tap <strong>Allow</strong>.)</em></li>
+          <li>Install <code>DhwaniLekh-0.3.0-android.apk</code> from <a href="https://github.com/Jatin-nicon/DhwaniLekh/releases">GitHub Releases</a>.</li>
+          <li>Open DhwaniLekh and grant <strong>Microphone</strong>, <strong>Display over other apps</strong>, <strong>Notifications</strong>, and <strong>Auto-Show &amp; Direct Paste (Accessibility)</strong>. <em>(On Android 13+, if Android shows "App was denied access", tap <strong>Open App Info</strong> inside DhwaniLekh → <strong>⋮</strong> → <strong>Allow restricted settings</strong>, then return and enable them.)</em></li>
           <li>Select an offline model (<em>Tiny English ~112 MB</em>, <em>Tiny Multilingual ~110 MB</em>, or <em>Base English ~198 MB</em>) and tap <strong>Download Offline Model</strong> once.</li>
-          <li>Tap <strong>Start Floating Pill</strong>. In any app, tap the pill to record, tap again to transcribe offline and auto-copy to your clipboard, then paste.</li>
+          <li>Tap <strong>Start Floating Pill</strong>. The pill appears automatically only when you tap into a text field, and pastes your spoken text directly inside.</li>
           <li>Long-press the pill to expand and tap <strong><code>×</code></strong> to close, or tap <strong>Stop Pill</strong> in the notification.</li>
         </ol>
       </section>
@@ -350,7 +350,7 @@ python run.py</code></pre>
               <tr>
                 <th>Delivery</th>
                 <td><code>pyperclip</code> + <code>pyautogui</code> auto-paste</td>
-                <td><code>ClipboardManager</code> auto-copy + Toast</td>
+                <td><code>AccessibilityService</code> direct paste + clipboard fallback</td>
               </tr>
             </tbody>
           </table>
