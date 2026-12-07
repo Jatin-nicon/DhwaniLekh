@@ -86,8 +86,8 @@ class AudioRecorder:
             print(f"[Audio Error] Failed to open audio input stream: {e}")
             self.is_recording = False
 
-    def stop(self) -> Optional[Path]:
-        """Stop recording and return the saved temporary WAV file path."""
+    def stop_audio(self) -> Optional[np.ndarray]:
+        """Stop recording and return a 1D float32 numpy array of captured audio."""
         if not self.is_recording:
             return None
 
@@ -105,5 +105,15 @@ class AudioRecorder:
             return None
 
         audio = np.concatenate(self.audio_frames, axis=0)
+        if audio.ndim > 1:
+            audio = np.mean(audio, axis=1)
+        return np.ascontiguousarray(audio, dtype=np.float32)
+
+    def stop(self) -> Optional[Path]:
+        """Stop recording and return the saved temporary WAV file path."""
+        audio = self.stop_audio()
+        if audio is None:
+            return None
+
         sf.write(str(self.temp_audio_path), audio, self.sample_rate)
         return self.temp_audio_path

@@ -8,9 +8,11 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 from typing import Optional
 
 import keyboard
+import numpy as np
 
 from dhwanilekh.audio import AudioRecorder
 from dhwanilekh.cleaner import TextCleaner
@@ -137,16 +139,23 @@ class DhwaniLekhApp:
     def stop_and_process(self) -> None:
         """Stop capture, transcribe speech, format, and inject text."""
         self.feedback.announce("Transcribing...")
-        audio_file = self.audio.stop()
+        samples = self.audio.stop_audio()
 
-        if not audio_file:
+        if samples is None or samples.size == 0:
             self.feedback.announce("No audio captured.")
             if self.overlay is not None:
                 self.overlay.set_state("warning", "No audio captured")
             return
 
+        # Resample in-memory if user configured a sample rate other than 16 kHz
+        if self.config.sample_rate != 16000 and samples.size > 1:
+            target_len = max(1, int(round(samples.size * 16000 / self.config.sample_rate)))
+            old_idx = np.linspace(0.0, 1.0, num=samples.size, dtype=np.float64)
+            new_idx = np.linspace(0.0, 1.0, num=target_len, dtype=np.float64)
+            samples = np.interp(new_idx, old_idx, samples).astype(np.float32)
+
         try:
-            raw_text = self.transcriber.transcribe(audio_file)
+            raw_text = self.transcriber.transcribe(samples)
             if not raw_text:
                 self.feedback.announce("No speech detected.")
                 if self.overlay is not None:
@@ -159,6 +168,7 @@ class DhwaniLekhApp:
             if self.overlay is not None:
                 self.overlay.set_state("done", "Pasted!")
         except Exception as e:
+            traceback.print_exc()
             self.feedback.announce(f"Error during transcription: {e}")
             if self.overlay is not None:
                 self.overlay.set_state("error", "Transcription error")

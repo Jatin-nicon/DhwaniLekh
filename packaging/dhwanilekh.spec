@@ -28,6 +28,7 @@ hiddenimports = [
 ]
 
 for pkg in [
+    "av",
     "faster_whisper",
     "ctranslate2",
     "onnxruntime",

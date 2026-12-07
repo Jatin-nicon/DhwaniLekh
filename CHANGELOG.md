@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.3.1] - 2026-12-07
+
+### Fixed
+- Fixed `"open() got an unexpected keyword argument 'metadata_errors'"` transcription failure in the standalone Windows `DhwaniLekh.exe` by passing recorded 16 kHz `float32` NumPy audio arrays directly to `faster-whisper` (eliminating temp WAV decoding via `av.open`) and explicitly collecting `av` in `packaging/dhwanilekh.spec`.
+- Added traceback logging in `dhwanilekh.log` on transcription errors.
+
+---
+
 ## [0.3.0] - 2026-12-07
 
 ### Added

@@ -3,9 +3,10 @@ Speech transcription engine for DhwaniLekh using faster-whisper.
 """
 
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable, Optional, Union
 
 from faster_whisper import WhisperModel
+import numpy as np
 
 
 class Transcriber:
@@ -38,14 +39,14 @@ class Transcriber:
             self.on_status("Model loaded.")
         return self._model
 
-    def transcribe(self, audio_path: Path) -> str:
-        """Transcribe an audio file and return the combined text."""
+    def transcribe(self, audio: Union[Path, str, np.ndarray]) -> str:
+        """Transcribe a 16 kHz float32 numpy array or audio file path and return text."""
         model = self.ensure_model()
+        source = str(audio) if isinstance(audio, Path) else audio
         segments, _ = model.transcribe(
-            str(audio_path),
+            source,
             language=self.language,
             vad_filter=True,
             beam_size=1,
         )
         return " ".join(segment.text.strip() for segment in segments).strip()
-
