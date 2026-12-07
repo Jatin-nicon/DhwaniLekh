@@ -3,153 +3,195 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DhwaniLekh Comparison</title>
-  <style>
-    body { font-family: Segoe UI, Arial, sans-serif; margin: 0; background: #0b1020; color: #e8ecf3; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
-    h1, h2, h3 { color: #ffffff; }
-    .hero { background: linear-gradient(135deg, #18223f, #0f6b8a); border-radius: 18px; padding: 28px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-    .card { background: #121a30; border: 1px solid #24304f; border-radius: 16px; padding: 20px; margin: 18px 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-    .pill { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #203055; color: #cfe0ff; font-size: 12px; margin-right: 8px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 14px; overflow: hidden; border-radius: 12px; }
-    th, td { border: 1px solid #2a3658; padding: 12px; text-align: left; vertical-align: top; }
-    th { background: #1a2644; }
-    tr:nth-child(even) { background: #10182d; }
-    code { background: #0b1224; padding: 2px 6px; border-radius: 6px; color: #9ed0ff; }
-    ul { line-height: 1.6; }
-    .good { color: #79e2a7; font-weight: 600; }
-    .warn { color: #ffd479; font-weight: 600; }
-  </style>
+  <meta name="color-scheme" content="light dark" />
+  <title>DhwaniLekh — Feature Comparison</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <p style="margin-top:0;"><a href="index.html" style="color:#9ed0ff;text-decoration:none;font-weight:600;">← Back to DhwaniLekh Docs</a> · <a href="view.html?doc=COMPARISON.md" style="color:#cfe0ff;text-decoration:none;">View Markdown</a></p>
-      <h1>DhwaniLekh vs Alternatives</h1>
-      <p>This page compares <strong>DhwaniLekh</strong>, <strong>Wispr Flow</strong>, <strong>faster-whisper</strong>, and the <strong>SpeechRecognition</strong> Python library.</p>
-      <span class="pill">Product view</span>
-      <span class="pill">Engine view</span>
-      <span class="pill">Free vs paid</span>
-      <span class="pill">Current project architecture</span>
-    </div>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>DhwaniLekh</span>
+      </a>
 
-    <div class="card">
-      <h2>Quick summary</h2>
-      <div class="grid">
-        <div>
-          <h3>Wispr Flow</h3>
-          <p>A polished paid dictation product. The value is not just transcription — it is the whole experience.</p>
-        </div>
-        <div>
-          <h3>DhwaniLekh</h3>
-          <p>A local-first open-source Python dictation app that records audio, transcribes it, cleans it, and pastes it into the active app.</p>
-        </div>
-        <div>
-          <h3>faster-whisper</h3>
-          <p>The actual speech-to-text engine powering DhwaniLekh.</p>
-        </div>
-        <div>
-          <h3>SpeechRecognition</h3>
-          <p>A wrapper library that helps connect audio to recognizers, but it is not itself the strongest STT model.</p>
-        </div>
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          Menu
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Guide</a></li>
+          <li><a href="view.html?doc=ARCHITECTURE.md">Architecture</a></li>
+          <li><a href="comparison.html" aria-current="page">Comparison</a></li>
+          <li><a href="view.html?doc=ROADMAP.md">Roadmap</a></li>
+          <li><a href="view.html?doc=CONTRIBUTING.md">Contributing</a></li>
+          <li><a href="https://github.com/Jatin-nicon/DhwaniLekh/releases">Releases</a></li>
+          <li><a href="https://github.com/Jatin-nicon/DhwaniLekh">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" aria-label="Page navigation">
+      <p class="toc-title">On This Page</p>
+      <nav class="toc-nav" aria-label="Comparison sections">
+        <a href="#matrix">Comparison Matrix</a>
+        <a href="#why">Why DhwaniLekh</a>
+        <a href="#tradeoffs">Current Tradeoffs</a>
+      </nav>
+
+      <p class="toc-title">Documentation</p>
+      <nav class="toc-nav" aria-label="Other docs">
+        <a href="index.html">Overview Site</a>
+        <a href="view.html?doc=GUIDE.md">GUIDE.md</a>
+        <a href="view.html?doc=COMPARISON.md">COMPARISON.md</a>
+        <a href="view.html?doc=ROADMAP.md">ROADMAP.md</a>
+      </nav>
+    </aside>
+
+    <main class="docs-main wide-main">
+      <div class="doc-intro">
+        <p class="meta-line">Comparison · Local Dictation Ecosystem</p>
+        <h1>DhwaniLekh vs Alternatives</h1>
+        <p class="lead">
+          How DhwaniLekh compares against commercial dictation tools, OS voice typing, and raw speech-to-text libraries.
+        </p>
       </div>
-    </div>
 
-    <div class="card">
-      <h2>Comparison matrix</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th>What it is</th>
-            <th>Cost</th>
-            <th>Local?</th>
-            <th>Main role</th>
-            <th>Strengths</th>
-            <th>Weaknesses</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Wispr Flow</td>
-            <td>Commercial product</td>
-            <td>Paid</td>
-            <td>Unknown / likely mixed</td>
-            <td>Complete dictation experience</td>
-            <td class="good">Polished UX, likely strong cleanup, smoother end-to-end workflow</td>
-            <td class="warn">Paid, closed implementation, less customizable</td>
-          </tr>
-          <tr>
-            <td>DhwaniLekh</td>
-            <td>Local Python MVP</td>
-            <td>Free</td>
-            <td>Yes</td>
-            <td>Record → transcribe → paste</td>
-            <td class="good">Free, local control, customizable, usable now</td>
-            <td class="warn">Still rough, weaker punctuation cleanup, less polished UX</td>
-          </tr>
-          <tr>
-            <td>faster-whisper</td>
-            <td>Speech-to-text engine</td>
-            <td>Free</td>
-            <td>Yes</td>
-            <td>Convert speech to text</td>
-            <td class="good">Modern quality, local inference, better core STT path</td>
-            <td class="warn">Needs integration work, model-size vs latency tradeoff</td>
-          </tr>
-          <tr>
-            <td>SpeechRecognition</td>
-            <td>Python interface library</td>
-            <td>Free</td>
-            <td>Depends on backend</td>
-            <td>Convenient audio recognition API</td>
-            <td class="good">Easy to prototype, simple API</td>
-            <td class="warn">Not itself the best modern engine, backend-dependent</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <section id="matrix" class="doc-section" tabindex="-1">
+        <h2>Comparison Matrix</h2>
+        <div tabindex="0" role="region" aria-labelledby="tbl-matrix-cap" class="table-wrapper tbl-matrix">
+          <table>
+            <caption id="tbl-matrix-cap">Dictation Tools &amp; Engines</caption>
+            <thead>
+              <tr>
+                <th>Project / Tool</th>
+                <th>Type</th>
+                <th>Cost</th>
+                <th>Runs Locally</th>
+                <th>Strengths</th>
+                <th>Tradeoffs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>DhwaniLekh</th>
+                <td>Desktop + Android app</td>
+                <td>Free (MIT)</td>
+                <td>Yes (100% offline)</td>
+                <td>Open source, private, floating pill UI, Windows <code>.exe</code> &amp; Android <code>.apk</code></td>
+                <td>No cloud LLM rewrite mode yet; Android uses clipboard paste</td>
+              </tr>
+              <tr>
+                <th>Wispr Flow</th>
+                <td>Commercial product</td>
+                <td>Paid subscription</td>
+                <td>Cloud / hybrid</td>
+                <td>Polished UI, AI rewrites, deep app integrations</td>
+                <td>Paid, closed-source, requires internet</td>
+              </tr>
+              <tr>
+                <th>Superwhisper</th>
+                <td>Commercial app</td>
+                <td>Paid / Freemium</td>
+                <td>Local or cloud</td>
+                <td>Local models + custom prompts</td>
+                <td>Closed-source, Apple-first</td>
+              </tr>
+              <tr>
+                <th>Windows Voice Typing</th>
+                <td>OS built-in (<code>Win + H</code>)</td>
+                <td>Free on Windows</td>
+                <td>Cloud speech service</td>
+                <td>Pre-installed on Windows</td>
+                <td>Fixed hotkey, degrades offline, Windows-only</td>
+              </tr>
+              <tr>
+                <th>Raw <code>faster-whisper</code></th>
+                <td>Inference engine</td>
+                <td>Free (MIT)</td>
+                <td>Yes</td>
+                <td>Fast CTranslate2 Whisper inference (powers DhwaniLekh on Windows)</td>
+                <td>Library only — no hotkey, overlay, or paste integration</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <div class="card">
-      <h2>How DhwaniLekh works</h2>
-      <ul>
-        <li>Hotkey starts recording</li>
-        <li>Audio is captured with <code>sounddevice</code></li>
-        <li>Audio is saved with <code>soundfile</code></li>
-        <li><code>faster-whisper</code> transcribes the speech</li>
-        <li>A light cleanup function improves the raw text a little</li>
-        <li>The result is pasted into the active app using <code>pyperclip</code> + <code>pyautogui</code></li>
-      </ul>
-    </div>
+      <section id="why" class="doc-section" tabindex="-1">
+        <h2>Why DhwaniLekh</h2>
+        <div class="spec-list">
+          <div class="spec-row">
+            <span class="spec-key">Privacy by Default</span>
+            <span class="spec-val">Sensitive notes, proprietary code, and messages stay on your CPU and phone storage.</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Full Control</span>
+            <span class="spec-val">Swap Whisper model sizes, quantization, hotkeys, and spoken punctuation rules in Python or Kotlin.</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Zero Lock-In</span>
+            <span class="spec-val">No accounts, word limits, or subscriptions.</span>
+          </div>
+        </div>
+      </section>
 
-    <div class="card">
-      <h2>Why faster-whisper was chosen</h2>
-      <p><code>faster-whisper</code> is the better core choice when the goal is a free local dictation app with stronger transcription quality. <code>SpeechRecognition</code> is useful as a wrapper library, but it is not the same thing as a strong transcription engine.</p>
-    </div>
-
-    <div class="card">
-      <h2>Where Wispr Flow is likely still ahead</h2>
-      <ul>
-        <li>Better punctuation restoration</li>
-        <li>Better grammar smoothing and rewrite quality</li>
-        <li>Lower-latency product feel</li>
-        <li>More reliable app-wide insertion</li>
-        <li>Much better UX polish</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>Best next upgrades for DhwaniLekh</h2>
-      <ol>
-        <li>Try a stronger Whisper model like <code>small</code></li>
-        <li>Add a better cleanup pipeline</li>
-        <li>Add a correction dictionary for repeated mistakes</li>
-        <li>Add optional polish/rewrite mode</li>
-        <li>Add hold-to-talk or silence auto-stop</li>
-        <li>Add tray icon and settings UI</li>
-      </ol>
-    </div>
+      <section id="tradeoffs" class="doc-section" tabindex="-1">
+        <h2>Current Tradeoffs &amp; Next Steps</h2>
+        <p>
+          Where commercial tools are still ahead — and what is tracked on the <a href="view.html?doc=ROADMAP.md">Roadmap</a>:
+        </p>
+        <ul>
+          <li>Optional local LLM rewrite modes (via Ollama or <code>llama.cpp</code>) for filler-word removal and email tone cleanup.</li>
+          <li>User-defined custom vocabulary / correction dictionary in <code>settings.json</code>.</li>
+          <li>Native Linux (Wayland/X11) and macOS desktop support, plus an Android IME keyboard option.</li>
+        </ul>
+      </section>
+    </main>
   </div>
+
+  <footer>
+    <p>DhwaniLekh (ध्वनिलेख) · MIT License</p>
+  </footer>
+
+  <script type="module">
+    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+      import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+    }
+
+    const header = document.getElementById("site-header");
+    const headerInner = header?.querySelector(".header-inner");
+    const menu = document.getElementById("site-menu");
+
+    const syncNavbarLayout = () => {
+      if (!header || !headerInner || !menu) return;
+      const wasOpen = menu.matches(":popover-open");
+      header.classList.add("is-measuring", "is-wide");
+      menu.removeAttribute("popover");
+      if (headerInner.scrollWidth > headerInner.clientWidth) {
+        header.classList.remove("is-wide");
+        menu.setAttribute("popover", "auto");
+        if (wasOpen && typeof menu.showPopover === "function") {
+          try { menu.showPopover(); } catch {}
+        }
+      }
+      requestAnimationFrame(() => header.classList.remove("is-measuring"));
+    };
+
+    if (headerInner) {
+      new ResizeObserver(syncNavbarLayout).observe(headerInner);
+      syncNavbarLayout();
+    }
+  </script>
 </body>
 </html>
