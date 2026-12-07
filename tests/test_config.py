@@ -3,10 +3,12 @@ Unit tests for Config management.
 """
 
 from pathlib import Path
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from dhwanilekh.config import Config
+from dhwanilekh.config import Config, default_settings_path, get_app_data_dir
 
 
 class TestConfig(unittest.TestCase):
@@ -57,6 +59,26 @@ class TestConfig(unittest.TestCase):
             self.assertEqual(loaded.hotkey, "ctrl+shift+v")
             self.assertEqual(loaded.model_size, "tiny")
             self.assertEqual(loaded.overlay_position, "top")
+
+    def test_default_settings_path_source_vs_frozen(self):
+        with patch.object(sys, "frozen", False, create=True):
+            self.assertEqual(default_settings_path(), Path("settings.json"))
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fake_exe = Path(tmpdir) / "DhwaniLekh.exe"
+            fake_exe.write_text("", encoding="utf-8")
+            with patch.object(sys, "frozen", True, create=True), patch.object(
+                sys, "executable", str(fake_exe)
+            ):
+                # Without portable settings.json, uses app data directory
+                self.assertEqual(
+                    default_settings_path(),
+                    get_app_data_dir() / "settings.json",
+                )
+                # With portable settings.json next to executable, prefers portable file
+                portable = Path(tmpdir) / "settings.json"
+                portable.write_text("{}", encoding="utf-8")
+                self.assertEqual(default_settings_path(), portable)
 
 
 if __name__ == "__main__":

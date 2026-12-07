@@ -47,13 +47,34 @@ Press a global hotkey from inside **any application**—Slack, Word, Visual Stud
 
 ## 🚀 Quickstart
 
-### Prerequisites
+### Option 1: Standalone Windows App (No Python Required)
+
+Anyone can run DhwaniLekh without installing Python:
+
+1. Download the latest release from **[GitHub Releases](https://github.com/Jatin-nicon/DhwaniLekh/releases)**:
+   - **`DhwaniLekh-Setup-...-windows-x64.exe`** *(Recommended Windows Installer)*, **or**
+   - **`DhwaniLekh-...-windows-x64-portable.zip`** *(Extract and double-click `DhwaniLekh.exe`)*.
+2. Launch **DhwaniLekh** — the floating status pill appears automatically at the bottom center of your screen.
+3. Right-click the pill anytime to open your settings folder (`settings.json`) or quit.
+
+> **Building the standalone `.exe` yourself (Windows):**
+> ```powershell
+> pip install -e ".[build]"
+> .\scripts\build_windows.ps1
+> ```
+> Outputs `dist\DhwaniLekh\DhwaniLekh.exe` and `dist\DhwaniLekh-0.1.0-windows-x64-portable.zip`.
+
+---
+
+### Option 2: Run From Source (Python 3.9+)
+
+#### Prerequisites
 
 - **Python 3.9+** (Python 3.10, 3.11, or 3.12 recommended)
 - **Git**
 - A working microphone
 
-### Installation
+#### Installation
 
 1. **Clone the repository:**
    ```bash
@@ -89,13 +110,14 @@ Press a global hotkey from inside **any application**—Slack, Word, Visual Stud
 
 ## 🎯 Usage
 
-1. **Start DhwaniLekh**: Run `python run.py`. A compact floating status pill appears at the bottom center of your screen showing `Ready • CTRL + SPACE`.
+1. **Start DhwaniLekh**: Launch `DhwaniLekh.exe` (or run `python run.py`). A slim, unobtrusive floating pill appears at the bottom center of your screen (hover over it to expand and see `Ready • CTRL + SPACE` and the `×` close button).
 2. **Focus any window**: Click into any text field or application (e.g., Notepad, VS Code, Slack, WhatsApp, Browser).
-3. **Trigger recording**: Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (or click the floating pill). The pill turns red with a pulsing dot and live audio waveform bars showing **"Listening"**.
+3. **Trigger recording**: Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (or click the floating pill). The pill expands with a pulsing red dot and live audio waveform bars showing **"Listening"**.
 4. **Speak**: Talk naturally. You can speak punctuation:
    - *"Hello comma how are you question mark"* ➔ `Hello, how are you?`
    - *"Please see the following new line item one period"* ➔ `Please see the following` <br> `Item one.`
-5. **Paste**: Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> again (or click the pill). DhwaniLekh shows **"Transcribing..."**, formats the text, types it into your active cursor position, flashes **"Pasted!"**, and returns to **Ready**.
+5. **Paste**: Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> again (or click the pill). DhwaniLekh shows **"Transcribing..."**, formats the text, types it into your active cursor position, flashes **"Pasted!"**, and collapses back to its compact resting pill.
+6. **Close**: Hover over the pill and click the **`×`** button on the right (or right-click the pill ➔ **Quit DhwaniLekh**).
 
 ---
 
@@ -169,12 +191,20 @@ For an in-depth breakdown of module interactions and threading design, see [docs
 DhwaniLekh/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/       # Bug report & feature request templates
-│   ├── workflows/            # GitHub Actions CI workflow
+│   ├── workflows/            # CI & Windows Release build workflows
 │   └── PULL_REQUEST_TEMPLATE.md
+├── assets/
+│   └── dhwanilekh.ico        # Windows application icon
 ├── docs/
 │   ├── ARCHITECTURE.md       # Technical design and pipeline details
 │   ├── COMPARISON.md         # DhwaniLekh vs Wispr Flow & alternatives
 │   └── ROADMAP.md            # Upcoming milestones and features
+├── packaging/
+│   ├── dhwanilekh.spec       # PyInstaller standalone app configuration
+│   ├── generate_icon.py      # Generates multi-resolution .ico asset
+│   └── installer.iss         # Inno Setup Windows installer script
+├── scripts/
+│   └── build_windows.ps1     # One-command Windows .exe & ZIP builder
 ├── src/
 │   └── dhwanilekh/
 │       ├── __init__.py       # Package definition

@@ -54,6 +54,9 @@ dev = [
     "flake8>=6.0.0",
     "black>=23.0.0",
 ]
+build = [
+    "pyinstaller>=6.0.0",
+]
 
 [project.scripts]
 dhwanilekh = "dhwanilekh.app:main"

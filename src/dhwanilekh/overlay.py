@@ -34,7 +34,7 @@ class FloatingStatusOverlay:
     COMPACT_HEIGHT = 18
 
     # Expanded size on hover or active states (logical pixels before DPI scaling)
-    EXPANDED_WIDTH = 220
+    EXPANDED_WIDTH = 232
     EXPANDED_HEIGHT = 38
 
     # Visual styling per state: (bg_color, border_color, accent_color, text_color)
@@ -53,11 +53,13 @@ class FloatingStatusOverlay:
         hotkey: str = "ctrl+space",
         position: str = "bottom",
         on_toggle: Optional[Callable[[], None]] = None,
+        on_open_settings: Optional[Callable[[], None]] = None,
         on_quit: Optional[Callable[[], None]] = None,
     ):
         self.hotkey = hotkey
         self.position = position if position in ("bottom", "top") else "bottom"
         self.on_toggle = on_toggle
+        self.on_open_settings = on_open_settings
         self.on_quit = on_quit
 
         self._event_queue: queue.Queue[OverlayStateEvent] = queue.Queue()
@@ -71,6 +73,7 @@ class FloatingStatusOverlay:
         self._tick: int = 0
         self._stop_requested: bool = False
         self._hovered: bool = False
+        self._close_hovered: bool = False
         self._leave_job = None
 
         # Smooth animation state: 0.0 = compact, 1.0 = expanded
@@ -208,6 +211,7 @@ class FloatingStatusOverlay:
 
         canvas.bind("<Enter>", self._on_mouse_enter)
         canvas.bind("<Leave>", self._on_mouse_leave)
+        canvas.bind("<Motion>", self._on_mouse_motion)
         canvas.bind("<ButtonPress-1>", self._on_mouse_down)
         canvas.bind("<B1-Motion>", self._on_mouse_drag)
         canvas.bind("<ButtonRelease-1>", self._on_mouse_up)
@@ -289,6 +293,23 @@ class FloatingStatusOverlay:
             y0 = self._win_h - self._current_h
         return x0, y0, x0 + self._current_w, y0 + self._current_h
 
+    def _close_button_center(self) -> Tuple[int, int, int]:
+        """Return (cx, cy, hit_radius) of the close button inside the canvas."""
+        x0, y0, _x1, _y1 = self._capsule_bounds_in_canvas()
+        cx = x0 + self._current_w - self._s(19)
+        cy = y0 + self._current_h // 2
+        return cx, cy, self._s(11)
+
+    def _is_close_button_visible(self) -> bool:
+        """Close button is shown on the expanded idle pill."""
+        return self._state == "idle" and self._ease_in_out(self._anim_progress) >= 0.72
+
+    def _is_point_in_close_button(self, x: int, y: int) -> bool:
+        if not self._is_close_button_visible():
+            return False
+        cx, cy, r = self._close_button_center()
+        return (x - cx) ** 2 + (y - cy) ** 2 <= r * r
+
     def _build_context_menu(self, tk_mod) -> None:
         menu = tk_mod.Menu(
             self._root,
@@ -300,6 +321,8 @@ class FloatingStatusOverlay:
         )
         menu.add_command(label="Start / Stop Listening", command=self._trigger_toggle)
         menu.add_command(label="Reset Position", command=self._place_default_position)
+        if self.on_open_settings is not None:
+            menu.add_command(label="Open Settings Folder", command=self._trigger_open_settings)
         menu.add_separator()
         menu.add_command(label="Quit DhwaniLekh", command=self._trigger_quit)
         self._menu = menu
@@ -338,6 +361,10 @@ class FloatingStatusOverlay:
 
         if not inside:
             self._hovered = False
+            self._close_hovered = False
+
+    def _on_mouse_motion(self, event) -> None:
+        self._close_hovered = self._is_point_in_close_button(event.x, event.y)
 
     def _on_mouse_down(self, event) -> None:
         if self._root is None:
@@ -365,12 +392,15 @@ class FloatingStatusOverlay:
             self._anchor_y = new_y if self.position == "top" else (new_y + self._win_h)
             self._root.geometry(f"{self._win_w}x{self._win_h}+{new_x}+{new_y}")
 
-    def _on_mouse_up(self, _event) -> None:
+    def _on_mouse_up(self, event) -> None:
         was_dragged = self._dragged
         self._drag_origin = None
         self._dragged = False
         if not was_dragged:
-            self._trigger_toggle()
+            if self._is_point_in_close_button(event.x, event.y):
+                self._trigger_quit()
+            else:
+                self._trigger_toggle()
 
     def _on_right_click(self, event) -> None:
         if self._menu is not None:
@@ -382,6 +412,10 @@ class FloatingStatusOverlay:
     def _trigger_toggle(self) -> None:
         if self.on_toggle is not None:
             self.on_toggle()
+
+    def _trigger_open_settings(self) -> None:
+        if self.on_open_settings is not None:
+            self.on_open_settings()
 
     def _trigger_quit(self) -> None:
         if self.on_quit is not None:
@@ -609,10 +643,32 @@ class FloatingStatusOverlay:
             c.create_oval(cx - dot_r, cy - dot_r, cx + dot_r, cy + dot_r, fill=accent, outline="")
             hotkey_label = self.hotkey.upper().replace("+", " + ")
             label = f"Ready • {hotkey_label}"
+            if len(label) > 22:
+                label = label[:21] + "…"
             c.create_text(
-                x0 + self._s(33), cy,
-                text=label[:26],
+                x0 + self._s(32), cy,
+                text=label,
                 anchor="w",
                 fill=text_color,
                 font=regular_font,
+            )
+
+            # Visible close (×) button on the right side of the expanded pill
+            btn_cx, btn_cy, _ = self._close_button_center()
+            btn_r = self._s(9)
+            btn_bg = "#dc2626" if self._close_hovered else "#1e293b"
+            btn_fg = "#ffffff" if self._close_hovered else "#94a3b8"
+            c.create_oval(
+                btn_cx - btn_r, btn_cy - btn_r, btn_cx + btn_r, btn_cy + btn_r,
+                fill=btn_bg, outline=""
+            )
+            cross = self._s(3.2)
+            stroke = max(1, self._s(1.5))
+            c.create_line(
+                btn_cx - cross, btn_cy - cross, btn_cx + cross, btn_cy + cross,
+                fill=btn_fg, width=stroke, capstyle="round"
+            )
+            c.create_line(
+                btn_cx - cross, btn_cy + cross, btn_cx + cross, btn_cy - cross,
+                fill=btn_fg, width=stroke, capstyle="round"
             )

@@ -80,6 +80,42 @@ class TestFloatingStatusOverlay(unittest.TestCase):
         self.assertEqual((evt2.state, evt2.message), ("transcribing", "Transcribing..."))
         self.assertEqual((evt3.state, evt3.message), ("done", "Pasted!"))
 
+    def test_close_button_hit_testing_and_quit_click(self):
+        toggled = []
+        quit_called = []
+        overlay = FloatingStatusOverlay(
+            on_toggle=lambda: toggled.append(True),
+            on_quit=lambda: quit_called.append(True),
+        )
+        overlay._win_w = overlay.EXPANDED_WIDTH
+        overlay._win_h = overlay.EXPANDED_HEIGHT
+
+        # Compact state -> close button not visible
+        self.assertFalse(overlay._is_close_button_visible())
+
+        # Expanded idle state -> close button visible on right
+        overlay._hovered = True
+        overlay._advance_animation(overlay.ANIM_DURATION_SEC)
+        self.assertTrue(overlay._is_close_button_visible())
+
+        btn_cx, btn_cy, _ = overlay._close_button_center()
+        self.assertTrue(overlay._is_point_in_close_button(btn_cx, btn_cy))
+        self.assertFalse(overlay._is_point_in_close_button(20, btn_cy))
+
+        class _Evt:
+            def __init__(self, x, y):
+                self.x = x
+                self.y = y
+
+        # Clicking body toggles; clicking close button quits
+        overlay._on_mouse_up(_Evt(20, btn_cy))
+        self.assertEqual(len(toggled), 1)
+        self.assertEqual(len(quit_called), 0)
+
+        overlay._on_mouse_up(_Evt(btn_cx, btn_cy))
+        self.assertEqual(len(toggled), 1)
+        self.assertEqual(len(quit_called), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

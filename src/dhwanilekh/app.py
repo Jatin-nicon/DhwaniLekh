@@ -2,7 +2,10 @@
 Main application coordinator for DhwaniLekh.
 """
 
+import os
 from pathlib import Path
+import subprocess
+import sys
 import threading
 import time
 from typing import Optional
@@ -11,24 +14,46 @@ import keyboard
 
 from dhwanilekh.audio import AudioRecorder
 from dhwanilekh.cleaner import TextCleaner
-from dhwanilekh.config import Config
+from dhwanilekh.config import Config, default_log_path, default_settings_path
 from dhwanilekh.feedback import FeedbackService
 from dhwanilekh.injector import TextInjector
 from dhwanilekh.overlay import FloatingStatusOverlay
 from dhwanilekh.transcriber import Transcriber
 
 
+def _ensure_stdio() -> None:
+    """Redirect stdout/stderr to a log file when running without a console (e.g. .exe)."""
+    if sys.stdout is not None and sys.stderr is not None:
+        return
+    try:
+        log_path = default_log_path()
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_stream = open(log_path, "a", encoding="utf-8", buffering=1)
+        if sys.stdout is None:
+            sys.stdout = log_stream
+        if sys.stderr is None:
+            sys.stderr = log_stream
+    except Exception:
+        devnull = open(os.devnull, "w", encoding="utf-8")
+        if sys.stdout is None:
+            sys.stdout = devnull
+        if sys.stderr is None:
+            sys.stderr = devnull
+
+
 class DhwaniLekhApp:
     """Coordinates hotkey listeners, floating overlay, recording, transcription, and typing."""
 
     def __init__(self, config_path: Optional[Path] = None):
-        self.config = Config.load(config_path)
+        self.config_path = config_path or default_settings_path()
+        self.config = Config.load(self.config_path)
         self.feedback = FeedbackService(enabled=self.config.speak_status)
         self.overlay: Optional[FloatingStatusOverlay] = (
             FloatingStatusOverlay(
                 hotkey=self.config.hotkey,
                 position=self.config.overlay_position,
                 on_toggle=self.toggle_recording,
+                on_open_settings=self.open_settings_folder,
                 on_quit=self.stop,
             )
             if self.config.show_overlay
@@ -49,6 +74,20 @@ class DhwaniLekhApp:
         self.running = False
         self._state_lock = threading.Lock()
         self._is_processing = False
+
+    def open_settings_folder(self) -> None:
+        """Open the folder containing settings.json in the OS file manager."""
+        folder = self.config_path.resolve().parent
+        folder.mkdir(parents=True, exist_ok=True)
+        try:
+            if sys.platform == "win32":
+                os.startfile(str(folder))
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", str(folder)])
+            else:
+                subprocess.Popen(["xdg-open", str(folder)])
+        except Exception as exc:
+            print(f"[DhwaniLekh] Failed to open settings folder: {exc}")
 
     def _on_audio_level(self, level: float) -> None:
         if self.overlay is not None:
@@ -145,6 +184,7 @@ class DhwaniLekhApp:
         print(f"  • Language      : {self.config.language or 'auto-detect'}")
         print(f"  • Paste Mode    : {self.config.paste_mode}")
         print(f"  • Status Pill   : {'enabled (' + self.config.overlay_position + ')' if self.config.show_overlay else 'disabled'}")
+        print(f"  • Settings Path : {self.config_path}")
         print("=" * 60)
         print("Press the hotkey (or click the floating pill) to start/stop recording.")
         print("Press Ctrl+C in this terminal (or right-click pill -> Quit) to exit.\n")
@@ -164,7 +204,8 @@ class DhwaniLekhApp:
 
 
 def main() -> None:
-    """CLI entrypoint."""
+    """CLI / Desktop app entrypoint."""
+    _ensure_stdio()
     app = DhwaniLekhApp()
     app.run()
 
