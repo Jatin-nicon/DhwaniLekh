@@ -19,6 +19,8 @@ class TestConfig(unittest.TestCase):
         self.assertEqual(cfg.language, "en")
         self.assertEqual(cfg.paste_mode, "clipboard")
         self.assertTrue(cfg.speak_status)
+        self.assertTrue(cfg.show_overlay)
+        self.assertEqual(cfg.overlay_position, "bottom")
 
     def test_from_dict_and_to_dict(self):
         custom = {
@@ -26,30 +28,36 @@ class TestConfig(unittest.TestCase):
             "model_size": "small",
             "language": "hi",
             "speak_status": False,
+            "show_overlay": False,
+            "overlay_position": "top",
         }
         cfg = Config.from_dict(custom)
         self.assertEqual(cfg.hotkey, "alt+d")
         self.assertEqual(cfg.model_size, "small")
         self.assertEqual(cfg.language, "hi")
         self.assertFalse(cfg.speak_status)
+        self.assertFalse(cfg.show_overlay)
+        self.assertEqual(cfg.overlay_position, "top")
         self.assertEqual(cfg.paste_mode, "clipboard")
 
         data = cfg.to_dict()
         self.assertEqual(data["hotkey"], "alt+d")
         self.assertEqual(data["language"], "hi")
+        self.assertFalse(data["show_overlay"])
+        self.assertEqual(data["overlay_position"], "top")
 
     def test_save_and_load(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             file_path = Path(tmpdir) / "test_settings.json"
-            cfg = Config(hotkey="ctrl+shift+v", model_size="tiny")
+            cfg = Config(hotkey="ctrl+shift+v", model_size="tiny", overlay_position="top")
             cfg.save(file_path)
 
             self.assertTrue(file_path.exists())
             loaded = Config.load(file_path)
             self.assertEqual(loaded.hotkey, "ctrl+shift+v")
             self.assertEqual(loaded.model_size, "tiny")
+            self.assertEqual(loaded.overlay_position, "top")
 
 
 if __name__ == "__main__":
     unittest.main()
-

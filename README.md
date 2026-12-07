@@ -39,6 +39,7 @@ Press a global hotkey from inside **any application**—Slack, Word, Visual Stud
 - 🗣️ **Spoken Punctuation**: Automatically converts spoken commands like *"comma"*, *"period"*, *"question mark"*, and *"new line"* into standard punctuation.
 - 🔄 **Smart Capitalization & Normalization**: Capitalizes start of sentences, trims redundant spaces, and formats text cleanly.
 - 🔊 **Voice & Audio Feedback**: Optional spoken audio notifications let you know when recording starts, transcribes, and completes.
+- 💊 **Floating Status Pill (Wispr Flow Style)**: Always-on-top, non-focus-stealing pill showing **Ready**, **Listening** (with live microphone waveform), **Transcribing**, and **Pasted!** states.
 - 🎛️ **Extensible & Configurable**: Easily tweak hotkeys, Whisper model sizes (`tiny`, `base`, `small`, `medium`), language, and typing modes.
 - 💸 **Forever Free & Open Source**: Licensed under MIT. No credits, no subscriptions, no rate limits.
 
@@ -88,13 +89,13 @@ Press a global hotkey from inside **any application**—Slack, Word, Visual Stud
 
 ## 🎯 Usage
 
-1. **Start DhwaniLekh**: Run `python run.py`. You'll hear *"DhwaniLekh is ready"* (if speech feedback is enabled).
+1. **Start DhwaniLekh**: Run `python run.py`. A compact floating status pill appears at the bottom center of your screen showing `Ready • CTRL + SPACE`.
 2. **Focus any window**: Click into any text field or application (e.g., Notepad, VS Code, Slack, WhatsApp, Browser).
-3. **Trigger recording**: Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (configurable).
+3. **Trigger recording**: Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (or click the floating pill). The pill turns red with a pulsing dot and live audio waveform bars showing **"Listening"**.
 4. **Speak**: Talk naturally. You can speak punctuation:
    - *"Hello comma how are you question mark"* ➔ `Hello, how are you?`
    - *"Please see the following new line item one period"* ➔ `Please see the following` <br> `Item one.`
-5. **Paste**: Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> again. DhwaniLekh stops recording, transcribes your speech, formats it, and types it directly into your active cursor position.
+5. **Paste**: Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> again (or click the pill). DhwaniLekh shows **"Transcribing..."**, formats the text, types it into your active cursor position, flashes **"Pasted!"**, and returns to **Ready**.
 
 ---
 
@@ -110,7 +111,9 @@ DhwaniLekh stores its configuration in `settings.json` in the root directory. It
   "sample_rate": 16000,
   "language": "en",
   "paste_mode": "clipboard",
-  "speak_status": true
+  "speak_status": true,
+  "show_overlay": true,
+  "overlay_position": "bottom"
 }
 ```
 
@@ -125,6 +128,8 @@ DhwaniLekh stores its configuration in `settings.json` in the root directory. It
 | `language` | string / null | `"en"` | Language code (e.g., `"en"`, `"hi"`, `"es"`, `"fr"`). Set to `null` for automatic language detection. |
 | `paste_mode` | string | `"clipboard"` | `"clipboard"` (fast paste via simulated Ctrl+V) or `"typing"` (character-by-character typing). |
 | `speak_status` | boolean | `true` | Whether to announce recording status via text-to-speech. |
+| `show_overlay` | boolean | `true` | Show the always-on-top floating status pill overlay. |
+| `overlay_position` | string | `"bottom"` | Default screen dock position for the pill (`"bottom"` or `"top"`). You can also drag it anywhere. |
 
 ---
 
@@ -180,10 +185,12 @@ DhwaniLekh/
 │       ├── config.py         # Settings & configuration loader
 │       ├── feedback.py       # Audio & TTS status announcements
 │       ├── injector.py       # Cross-app clipboard & typing injection
+│       ├── overlay.py        # Floating status pill & live waveform UI
 │       └── transcriber.py    # faster-whisper inference wrapper
 ├── tests/
 │   ├── test_cleaner.py       # Unit tests for text normalization
-│   └── test_config.py        # Unit tests for settings management
+│   ├── test_config.py        # Unit tests for settings management
+│   └── test_overlay.py       # Unit tests for floating pill overlay state
 ├── .gitignore
 ├── CHANGELOG.md              # Version release history
 ├── CODE_OF_CONDUCT.md        # Contributor Covenant v2.1
@@ -203,7 +210,8 @@ DhwaniLekh/
 
 Check out our [Project Roadmap](docs/ROADMAP.md) to see what is planned next! Key upcoming highlights:
 
-- [ ] **Desktop System Tray & Floating Overlay**: Visual pill indicating when listening/transcribing.
+- [x] **Floating Status Pill Overlay**: Visual pill with live audio waveform indicating idle/listening/transcribing states.
+- [ ] **Desktop System Tray Icon**: Notification area tray icon with quick settings menu.
 - [ ] **Cross-Platform Support**: Linux (Wayland/X11) and macOS compatibility.
 - [ ] **Local LLM Rewriting**: Optional integration with local models (via Ollama or llama.cpp) for smart punctuation, concise summaries, and email drafts.
 - [ ] **Custom Vocabulary**: User-defined dictionary for domain-specific acronyms and phrases.

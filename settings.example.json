@@ -5,6 +5,7 @@
   "sample_rate": 16000,
   "language": "en",
   "paste_mode": "clipboard",
-  "speak_status": true
+  "speak_status": true,
+  "show_overlay": true,
+  "overlay_position": "bottom"
 }
-

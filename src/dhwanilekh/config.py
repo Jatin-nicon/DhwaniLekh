@@ -17,6 +17,8 @@ class Config:
     language: Optional[str] = "en"
     paste_mode: str = "clipboard"  # "clipboard" or "typing"
     speak_status: bool = True
+    show_overlay: bool = True
+    overlay_position: str = "bottom"  # "bottom" or "top"
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "Config":
@@ -45,4 +47,3 @@ class Config:
             path = Path("settings.json")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(self.to_dict(), indent=2), encoding="utf-8")
-

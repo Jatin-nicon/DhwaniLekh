@@ -33,7 +33,7 @@ Focus: Improving everyday dictation quality and giving users better controls.
 Focus: Providing visual indicators so users know when DhwaniLekh is recording or processing.
 
 - [ ] **System Tray Icon**: Windows notification area tray icon with status menu, settings shortcut, and exit option.
-- [ ] **Floating Overlay / Pill**: Minimalist, unobtrusive floating indicator or microphone pill that animates while recording.
+- [x] **Floating Overlay / Pill**: Minimalist, unobtrusive floating indicator or microphone pill that animates while recording.
 - [ ] **Interactive Settings GUI**: Simple window to configure hotkeys, Whisper models, audio devices, and languages without editing JSON directly.
 
 ---

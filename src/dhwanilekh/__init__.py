@@ -8,6 +8,7 @@ __author__ = "DhwaniLekh Contributors"
 
 from dhwanilekh.cleaner import TextCleaner
 from dhwanilekh.config import Config
+from dhwanilekh.overlay import FloatingStatusOverlay
 
 
 def get_app(*args, **kwargs):
@@ -16,4 +17,4 @@ def get_app(*args, **kwargs):
     return DhwaniLekhApp(*args, **kwargs)
 
 
-__all__ = ["get_app", "Config", "TextCleaner", "__version__"]
+__all__ = ["get_app", "Config", "FloatingStatusOverlay", "TextCleaner", "__version__"]
