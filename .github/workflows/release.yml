@@ -9,7 +9,7 @@ on:
       version:
         description: "Release version (without leading v)"
         required: false
-        default: "0.1.0"
+        default: "0.2.0"
 
 permissions:
   contents: write
@@ -43,7 +43,7 @@ jobs:
           } elseif ("${{ github.event.inputs.version }}") {
             $v = "${{ github.event.inputs.version }}"
           } else {
-            $v = "0.1.0"
+            $v = "0.2.0"
           }
           echo "version=$v" >> $env:GITHUB_OUTPUT
 
@@ -60,15 +60,6 @@ jobs:
             dist/*.zip
             dist/*Setup*.exe
 
-      - name: Attach Windows assets to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            dist/*.zip
-            dist/*Setup*.exe
-          generate_release_notes: true
-
   build-android:
     runs-on: ubuntu-latest
 
@@ -81,6 +72,9 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -95,7 +89,7 @@ jobs:
           elif [ -n "${{ github.event.inputs.version }}" ]; then
             v="${{ github.event.inputs.version }}"
           else
-            v="0.1.0"
+            v="0.2.0"
           fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
 
@@ -103,7 +97,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest assembleRelease
+          ./gradlew testDebugUnitTest assembleRelease -PversionName="${{ steps.ver.outputs.version }}"
           mkdir -p ../dist
           cp app/build/outputs/apk/release/app-release.apk "../dist/DhwaniLekh-${{ steps.ver.outputs.version }}-android.apk"
 
@@ -113,9 +107,20 @@ jobs:
           name: DhwaniLekh-Android-APK
           path: dist/*-android.apk
 
-      - name: Attach Android APK to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+  release:
+    needs: [build-windows, build-android]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*-android.apk
+          files: release-assets/*
           generate_release_notes: true

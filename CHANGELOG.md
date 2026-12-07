@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.0] - 2026-12-07
+
+### Added
+- Native **Android APK** companion app (`android/`, Kotlin) with 100% offline `sherpa-onnx` Whisper transcription (`tiny.en`, `tiny`, `base.en`), 16 kHz `AudioRecord` capture, floating status pill overlay, auto-clipboard copy, and `TextCleaner` parity.
+- Complete **GitHub Pages documentation site** (`docs/index.html`, `docs/view.html`, `docs/GUIDE.md`, `docs/styles.css`, `docs/comparison.html`) with in-browser Markdown rendering and interactive pill state preview.
+- Unified GitHub Actions release pipeline (`.github/workflows/release.yml`) publishing Windows Installer (`.exe`), Windows Portable `.zip`, and Android `.apk` together on `v*` tags.
+
+---
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

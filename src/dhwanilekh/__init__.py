@@ -3,7 +3,7 @@ DhwaniLekh (ध्वनिलेख)
 Fast, local-first, privacy-focused open-source speech-to-text dictation.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __author__ = "DhwaniLekh Contributors"
 
 from dhwanilekh.cleaner import TextCleaner
