@@ -65,7 +65,8 @@ class TestConfig(unittest.TestCase):
             self.assertEqual(default_settings_path(), Path("settings.json"))
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            fake_exe = Path(tmpdir) / "DhwaniLekh.exe"
+            resolved_tmp = Path(tmpdir).resolve()
+            fake_exe = resolved_tmp / "DhwaniLekh.exe"
             fake_exe.write_text("", encoding="utf-8")
             with patch.object(sys, "frozen", True, create=True), patch.object(
                 sys, "executable", str(fake_exe)
@@ -76,7 +77,7 @@ class TestConfig(unittest.TestCase):
                     get_app_data_dir() / "settings.json",
                 )
                 # With portable settings.json next to executable, prefers portable file
-                portable = Path(tmpdir) / "settings.json"
+                portable = resolved_tmp / "settings.json"
                 portable.write_text("{}", encoding="utf-8")
                 self.assertEqual(default_settings_path(), portable)
 
