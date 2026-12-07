@@ -34,6 +34,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnGrantMic: Button
     private lateinit var btnGrantOverlay: Button
     private lateinit var btnGrantNotif: Button
+    private lateinit var boxRestrictedHint: View
+    private lateinit var btnOpenAppInfo: Button
 
     private lateinit var spinnerModel: Spinner
     private lateinit var txtModelStatus: TextView
@@ -75,6 +77,8 @@ class MainActivity : AppCompatActivity() {
         btnGrantMic = findViewById(R.id.btnGrantMic)
         btnGrantOverlay = findViewById(R.id.btnGrantOverlay)
         btnGrantNotif = findViewById(R.id.btnGrantNotif)
+        boxRestrictedHint = findViewById(R.id.boxRestrictedHint)
+        btnOpenAppInfo = findViewById(R.id.btnOpenAppInfo)
 
         spinnerModel = findViewById(R.id.spinnerModel)
         txtModelStatus = findViewById(R.id.txtModelStatus)
@@ -125,6 +129,14 @@ class MainActivity : AppCompatActivity() {
         btnGrantOverlay.setOnClickListener {
             val intent = Intent(
                 Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:$packageName"),
+            )
+            startActivity(intent)
+        }
+
+        btnOpenAppInfo.setOnClickListener {
+            val intent = Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                 Uri.parse("package:$packageName"),
             )
             startActivity(intent)
@@ -271,6 +283,8 @@ class MainActivity : AppCompatActivity() {
         txtOverlayStatus.setTextColor(getColor(if (overlayOk) R.color.accent_green else R.color.accent_amber))
         btnGrantOverlay.isEnabled = !overlayOk
         btnGrantOverlay.text = if (overlayOk) "Allowed" else "Allow"
+        boxRestrictedHint.visibility =
+            if (!overlayOk && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) View.VISIBLE else View.GONE
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val notifOk = hasNotifPermission()

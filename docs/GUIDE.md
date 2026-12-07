@@ -33,7 +33,7 @@ DhwaniLekh gives you a Wispr Flow-style dictation experience without cloud uploa
 1. Download **`DhwaniLekh-<version>-android.apk`** from [GitHub Releases](https://github.com/Jatin-nicon/DhwaniLekh/releases) and install it.
 2. Open **DhwaniLekh** and grant the three setup items:
    - **Microphone** (`RECORD_AUDIO`)
-   - **Floating Overlay** (`Display over other apps`)
+   - **Floating Overlay** (`Display over other apps`) — *Android 13+ note*: if Android shows **"App was denied access"**, tap **Open App Info** inside DhwaniLekh → **`⋮`** (top-right) → **Allow restricted settings**, then tap **Allow** again.
    - **Notifications** (keeps the background mic service alive)
 3. Choose an offline Whisper model (*Tiny English ~112 MB*, *Tiny Multilingual ~110 MB*, or *Base English ~198 MB*) and tap **Download Offline Model** once.
 4. Tap **Start Floating Pill** — switch to any app (WhatsApp, Gmail, Chrome, Notes), tap the pill to speak, tap again to transcribe offline and auto-copy to your clipboard, then paste anywhere.

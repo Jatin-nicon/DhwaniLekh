@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.1] - 2026-12-07
+
+### Added
+- Android 13+ **Restricted Settings** helper card and **Open App Info** shortcut inside `MainActivity` so users installing the `.apk` can unlock *Display over other apps* without hunting through system settings.
+
+---
+
 ## [0.2.0] - 2026-12-07
 
 ### Added

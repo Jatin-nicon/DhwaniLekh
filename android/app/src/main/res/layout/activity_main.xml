@@ -107,6 +107,44 @@
                         app:strokeColor="@color/accent_sky" />
                 </LinearLayout>
 
+                <!-- Android 13+ Restricted Settings Helper -->
+                <LinearLayout
+                    android:id="@+id/boxRestrictedHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@color/bg_dark"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Blocked by &quot;Restricted settings&quot;?"
+                        android:textColor="@color/accent_amber"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Android blocks overlay for sideloaded APKs by default:\n1. Tap Open App Info below\n2. Tap ⋮ (top-right) → Allow restricted settings\n3. Return here and tap Allow above"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenAppInfo"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Open App Info"
+                        android:textColor="@color/accent_amber"
+                        app:strokeColor="@color/accent_amber" />
+                </LinearLayout>
+
                 <!-- Notifications Permission (Android 13+) -->
                 <LinearLayout
                     android:id="@+id/rowNotificationPerm"
