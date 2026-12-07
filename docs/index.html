@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>DhwaniLekh (ध्वनिलेख) — Complete Project Documentation</title>
+  <meta name="description" content="Complete head-to-toe documentation for DhwaniLekh: 100% local, private, open-source voice-to-text dictation for Windows and Android." />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #f8fafc;
+      --bg-dark: #0b1020;
+      --surface-light: #ffffff;
+      --surface-dark: #12192c;
+      --surface-alt-light: #f1f5f9;
+      --surface-alt-dark: #19233d;
+      --border-light: #cbd5e1;
+      --border-dark: #273456;
+      --text-light: #0f172a;
+      --text-dark: #f1f5f9;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --accent-light: #0284c7;
+      --accent-dark: #38bdf8;
+      --accent-soft-light: #e0f2fe;
+      --accent-soft-dark: #0c2d48;
+      --success-light: #15803d;
+      --success-dark: #4ade80;
+      --code-bg-light: #0f172a;
+      --code-bg-dark: #070b16;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+      --success: var(--success-light);
+      --code-bg: var(--code-bg-light);
+      --scrollbar-thumb: #64748b;
+      --scrollbar-track: #e2e8f0;
+
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --success: var(--success-dark);
+        --code-bg: var(--code-bg-dark);
+        --scrollbar-thumb: #475569;
+        --scrollbar-track: #0f172a;
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --success: light-dark(var(--success-light), var(--success-dark));
+        --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+        --scrollbar-thumb: light-dark(#64748b, #475569);
+        --scrollbar-track: light-dark(#e2e8f0, #0f172a);
+      }
+
+      accent-color: var(--accent);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 999px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header & Responsive Navigation (navbar guide) */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      padding-inline: 1.25rem;
+    }
+
+    .header-inner {
+      max-inline-size: 82rem;
+      margin-inline: auto;
+      min-block-size: 3.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-inner > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 1.85rem;
+      block-size: 1.85rem;
+      border-radius: 0.5rem;
+      background: #111827;
+      border: 1.5px solid #38bdf8;
+      color: #38bdf8;
+      font-size: 0.9rem;
+    }
+
+    .menu-button {
+      anchor-name: --menu-button;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .site-menu {
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4.25rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: 1rem;
+      inline-size: min(80dvw, 18rem);
+      max-inline-size: calc(100dvw - 2rem);
+      max-block-size: calc(100dvh - 6rem);
+      overflow: auto;
+      margin: 0;
+      margin-block-start: 0.5rem;
+      padding: 0.5rem;
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .site-menu a {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .site-menu a:hover,
+    .site-menu a[aria-current="page"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .site-header.is-wide .menu-button {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      inline-size: auto;
+      max-inline-size: none;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .site-header.is-wide .site-menu::backdrop {
+      display: none;
+    }
+
+    .site-header.is-measuring * {
+      transition: none !important;
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    /* Main Layout */
+    .docs-shell {
+      max-inline-size: 82rem;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    @media (min-width: 960px) {
+      .docs-shell {
+        grid-template-columns: 17rem minmax(0, 1fr);
+        align-items: start;
+        padding-inline: 1.5rem;
+      }
+    }
+
+    /* Sticky Sidebar & Scrollspy */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+
+    @media (min-width: 960px) {
+      .sidebar {
+        position: sticky;
+        inset-block-start: 5rem;
+        max-block-size: calc(100dvh - 6.25rem);
+        overflow: auto;
+      }
+    }
+
+    .sidebar-filter {
+      inline-size: 100%;
+      padding: 0.5rem 0.75rem;
+      margin-block-end: 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.875rem;
+    }
+
+    .toc-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.5rem 0.5rem;
+    }
+
+    .toc-nav {
+      scroll-target-group: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .toc-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.65rem;
+      border-radius: 0.5rem;
+      border-inline-start: 3px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .toc-nav a:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .toc-nav a:is(:target-current, .target-current) {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-inline-start-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Content Sections */
+    .docs-main {
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 100%);
+      color: #f8fafc;
+      border-radius: 1.25rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      border: 1px solid #1e3a5f;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.22);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-end: 0.85rem;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0 0 1.25rem;
+      max-inline-size: 62ch;
+      color: #cbd5e1;
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block-end: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 0.65rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.65);
+      color: #f8fafc;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    /* Interactive Pill State Demo */
+    .pill-demo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.85rem;
+      background: rgba(2, 6, 23, 0.48);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .demo-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-inline-size: 13rem;
+      block-size: 2.35rem;
+      padding-inline: 0.9rem;
+      border-radius: 999px;
+      background: #111827;
+      border: 2px solid #ef4444;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .demo-dot {
+      inline-size: 0.6rem;
+      block-size: 0.6rem;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: pulse-dot 1.2s ease-in-out infinite;
+    }
+
+    .demo-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-inline-start: auto;
+    }
+
+    .demo-bars span {
+      inline-size: 3px;
+      border-radius: 2px;
+      background: #38bdf8;
+      animation: bounce-bar 1s ease-in-out infinite;
+    }
+    .demo-bars span:nth-child(2) { animation-delay: 0.12s; }
+    .demo-bars span:nth-child(3) { animation-delay: 0.24s; }
+    .demo-bars span:nth-child(4) { animation-delay: 0.36s; }
+    .demo-bars span:nth-child(5) { animation-delay: 0.18s; }
+    .demo-bars span:nth-child(6) { animation-delay: 0.42s; }
+
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.75; }
+    }
+
+    @keyframes bounce-bar {
+      0%, 100% { block-size: 6px; }
+      50% { block-size: 18px; }
+    }
+
+    section.doc-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    section.doc-section h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.45rem;
+      line-height: 1.3;
+      border-block-end: 1px solid var(--border);
+      padding-block-end: 0.5rem;
+    }
+
+    section.doc-section h3 {
+      margin: 1.4rem 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1rem;
+      margin-block: 1rem;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      padding: 1rem;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .callout {
+      padding: 0.9rem 1.05rem;
+      border-radius: 0.75rem;
+      border-inline-start: 4px solid var(--accent);
+      background: var(--accent-soft);
+      margin-block: 1rem;
+      font-size: 0.94rem;
+    }
+
+    /* Code blocks */
+    .code-wrap {
+      position: relative;
+      margin-block: 0.85rem;
+    }
+
+    pre {
+      margin: 0;
+      padding: 1rem 3.5rem 1rem 1rem;
+      border-radius: 0.75rem;
+      background: var(--code-bg);
+      color: #e2e8f0;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color-scheme: dark;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    p code, li code, td code {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.35rem;
+    }
+
+    .copy-btn {
+      position: absolute;
+      inset-block-start: 0.55rem;
+      inset-inline-end: 0.55rem;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 0.4rem;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+
+    /* Pipeline flow diagram */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+      gap: 0.75rem;
+      margin-block: 1rem;
+    }
+
+    .flow-node {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.85rem;
+      font-size: 0.88rem;
+    }
+
+    .flow-node strong {
+      display: block;
+      color: var(--accent);
+      margin-block-end: 0.25rem;
+    }
+
+    /* Responsive Tables (responsive-table guide) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(520px, 75vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      margin-block: 1rem;
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.9rem;
+    }
+
+    caption {
+      text-align: start;
+      font-weight: 700;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface-alt);
+      border-block-end: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 0.65rem 0.85rem;
+      text-align: start;
+      vertical-align: top;
+      border-block-end: 1px solid var(--border);
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      font-weight: 600;
+    }
+
+    @container (width < 600px) {
+      .table-wrapper table,
+      .table-wrapper thead,
+      .table-wrapper tbody,
+      .table-wrapper tr,
+      .table-wrapper th,
+      .table-wrapper td {
+        display: block;
+      }
+
+      .table-wrapper thead {
+        display: none;
+      }
+
+      .table-wrapper tr {
+        margin: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        overflow: hidden;
+      }
+
+      .table-wrapper tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-alt);
+        border-block-end: 1px solid var(--border);
+      }
+
+      .table-wrapper td {
+        border-block-end: 1px solid var(--border);
+      }
+
+      .table-wrapper td:last-child {
+        border-block-end: 0;
+      }
+
+      .table-wrapper td:nth-child(2)::before { content: var(--label-2, "Col 2") ": "; font-weight: 700; color: var(--muted); }
+      .table-wrapper td:nth-child(3)::before { content: var(--label-3, "Col 3") ": "; font-weight: 700; color: var(--muted); }
+      .table-wrapper td:nth-child(4)::before { content: var(--label-4, "Col 4") ": "; font-weight: 700; color: var(--muted); }
+    }
+
+    .tbl-config { --label-2: "Type"; --label-3: "Default"; --label-4: "Description"; }
+    .tbl-punct { --label-2: "Output"; --label-3: "Example"; }
+    .tbl-modules { --label-2: "Class / Symbol"; --label-3: "Responsibility"; }
+    .tbl-compare { --label-2: "Windows (.exe)"; --label-3: "Android (.apk)"; }
+
+    kbd {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.82em;
+      border-radius: 0.3rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 -1px 0 var(--border);
+    }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-block-end: 0.75rem;
+    }
+
+    @media (forced-colors: active) {
+      .toc-nav a:is(:target-current, .target-current),
+      .site-menu a[aria-current="page"] {
+        border: 2px solid Highlight;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="#overview">
+        <span class="logo-badge" aria-hidden="true">ध्व</span>
+        <span>DhwaniLekh Docs</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          Menu
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Docs</a></li>
+          <li><a href="https://github.com/Jatin-nicon/DhwaniLekh/blob/main/docs/GUIDE.md">Markdown Guide</a></li>
+          <li><a href="https://github.com/Jatin-nicon/DhwaniLekh/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+          <li><a href="comparison.html">Comparison</a></li>
+          <li><a href="https://github.com/Jatin-nicon/DhwaniLekh/blob/main/docs/ROADMAP.md">Roadmap</a></li>
+          <li><a href="https://github.com/Jatin-nicon/DhwaniLekh/releases">Releases</a></li>
+          <li><a href="https://github.com/Jatin-nicon/DhwaniLekh">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" aria-label="Table of contents">
+      <input
+        id="toc-filter"
+        class="sidebar-filter"
+        type="search"
+        placeholder="Filter sections..."
+        aria-label="Filter documentation sections"
+      />
+      <p class="toc-title">On This Page</p>
+      <nav class="toc-nav" id="toc-nav" aria-label="Documentation sections">
+        <a href="#overview">1. Overview &amp; Philosophy</a>
+        <a href="#windows-app">2. Windows App (.exe)</a>
+        <a href="#android-app">3. Android App (.apk)</a>
+        <a href="#dev-setup">4. Developer Setup</a>
+        <a href="#configuration">5. Configuration</a>
+        <a href="#punctuation">6. Spoken Punctuation</a>
+        <a href="#architecture">7. Architecture &amp; Threads</a>
+        <a href="#file-map">8. Complete File Map</a>
+        <a href="#build-release">9. Testing, Builds &amp; CI</a>
+        <a href="#troubleshooting">10. Troubleshooting &amp; FAQ</a>
+      </nav>
+    </aside>
+
+    <main class="docs-main">
+      <div class="hero">
+        <div class="hero-eyebrow">
+          <span class="pill-tag">v0.1.0</span>
+          <span class="pill-tag">MIT Open Source</span>
+          <span class="pill-tag">100% Offline Whisper</span>
+          <span class="pill-tag">Windows &amp; Android</span>
+        </div>
+        <h1>DhwaniLekh (ध्वनिलेख) Documentation</h1>
+        <p>
+          Complete head-to-toe documentation for DhwaniLekh — a free, local-first, privacy-focused voice-to-text dictation suite inspired by Wispr Flow. Everything runs on your device with zero cloud audio uploads or subscriptions.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Jatin-nicon/DhwaniLekh/releases">Download Windows &amp; Android</a>
+          <a class="btn btn-secondary" href="#dev-setup">Run From Source</a>
+          <a class="btn btn-secondary" href="#file-map">Explore Codebase</a>
+        </div>
+
+        <div class="pill-demo-bar">
+          <div class="demo-capsule" aria-label="Preview of the DhwaniLekh floating status pill while listening">
+            <span class="demo-dot" aria-hidden="true"></span>
+            <span>Listening</span>
+            <span class="demo-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </div>
+          <span style="font-size: 0.88rem; color: #cbd5e1;">
+            Compact at rest • Smoothly expands on hover/dictation • Live waveform bars • Zero focus theft
+          </span>
+        </div>
+      </div>
+
+      <!-- 1. Overview -->
+      <section id="overview" class="doc-section" tabindex="-1">
+        <h2>1. Overview &amp; Philosophy</h2>
+        <p>
+          <strong>DhwaniLekh</strong> (<em>Dhwani</em> = voice/sound, <em>Lekh</em> = writing/script) is designed around three core promises:
+        </p>
+        <div class="card-grid">
+          <div class="mini-card">
+            <h4>100% Local &amp; Private</h4>
+            <p>Speech recognition runs entirely on your CPU/device via quantized Whisper models (<code>faster-whisper</code> on Windows, <code>sherpa-onnx</code> on Android). Zero audio or transcripts leave your machine.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Zero Subscriptions</h4>
+            <p>MIT-licensed open-source software. No monthly fees, word caps, accounts, or API keys required.</p>
+          </div>
+          <div class="mini-card">
+            <h4>No-Code Ready</h4>
+            <p>Ships as a standalone Windows installer / portable <code>.exe</code> (no Python required) and a standalone Android <code>.apk</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Windows App -->
+      <section id="windows-app" class="doc-section" tabindex="-1">
+        <h2>2. Using the Windows Desktop App (.exe)</h2>
+        <p>Anyone can run DhwaniLekh on Windows without installing Python:</p>
+        <ol>
+          <li>Download <code>DhwaniLekh-Setup-0.1.0-windows-x64.exe</code> (recommended installer) or <code>DhwaniLekh-0.1.0-windows-x64-portable.zip</code> from <a href="https://github.com/Jatin-nicon/DhwaniLekh/releases">GitHub Releases</a>.</li>
+          <li>Launch <strong>DhwaniLekh</strong>. There is no black terminal window — a slim floating pill appears at the bottom center of your screen.</li>
+          <li><strong>Compact Resting State</strong>: Shows a sleek dark capsule with a muted dot so you know DhwaniLekh is ready and not listening.</li>
+          <li><strong>Hover to Expand</strong>: Hovering over the pill smoothly animates it open to display <code>Ready • CTRL + SPACE</code> and a visible <strong><code>×</code></strong> close button on the right.</li>
+          <li><strong>Dictate Anywhere</strong>: Focus any text box (VS Code, Chrome, Word, Slack, Notepad), press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (or click the pill), speak naturally, and press <kbd>Ctrl</kbd> + <kbd>Space</kbd> again.</li>
+          <li><strong>Paste &amp; Feedback</strong>: The pill switches from red <em>Listening</em> (with 7 live mic waveform bars) → blue <em>Transcribing...</em> → green <em>Pasted!</em>, injects formatted text at your cursor, and collapses back down.</li>
+          <li><strong>Right-Click Menu</strong>: Right-click the pill anytime for <em>Start / Stop Listening</em>, <em>Reset Position</em>, <em>Open Settings Folder</em>, and <em>Quit DhwaniLekh</em>.</li>
+        </ol>
+        <div class="callout">
+          <strong>First-run note:</strong> On your very first dictation, <code>faster-whisper</code> downloads the quantized <code>base</code> Whisper model (~140 MB) into your local Hugging Face cache. Every session afterward starts instantly and works completely offline.
+        </div>
+      </section>
+
+      <!-- 3. Android App -->
+      <section id="android-app" class="doc-section" tabindex="-1">
+        <h2>3. Using the Android App (.apk)</h2>
+        <p>The native Android companion app (<code>android/</code>, written in Kotlin) brings the same offline Whisper dictation and floating pill UX to Android phones:</p>
+        <ol>
+          <li>Download and install <code>DhwaniLekh-0.1.0-android.apk</code> from <a href="https://github.com/Jatin-nicon/DhwaniLekh/releases">GitHub Releases</a>.</li>
+          <li>Open <strong>DhwaniLekh</strong> and grant the setup permissions: <strong>Microphone</strong>, <strong>Display over other apps</strong>, and <strong>Notifications</strong>.</li>
+          <li>Pick an offline Whisper model (<em>Tiny English ~112 MB</em>, <em>Tiny Multilingual ~110 MB</em>, or <em>Base English ~198 MB</em>) and tap <strong>Download Offline Model</strong> once.</li>
+          <li>Tap <strong>Start Floating Pill</strong>. Switch to WhatsApp, Gmail, Chrome, or Notes — tap the floating pill to speak, tap again to transcribe offline and auto-copy to your clipboard, then paste.</li>
+          <li><strong>Closing the pill:</strong> Long-press the pill to reveal its <strong><code>×</code></strong> close button, tap <strong>Stop Pill</strong> in the notification, or tap <strong>Stop Floating Pill</strong> in the app.</li>
+        </ol>
+      </section>
+
+      <!-- 4. Developer Setup -->
+      <section id="dev-setup" class="doc-section" tabindex="-1">
+        <h2>4. Developer Setup (Running From Source)</h2>
+        <h3>Python Desktop (Windows / Python 3.9+)</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code>git clone https://github.com/Jatin-nicon/DhwaniLekh.git
+cd DhwaniLekh
+
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -e ".[dev]"
+
+python run.py</code></pre>
+        </div>
+        <p>You can also launch via <code>python -m dhwanilekh</code>, the installed <code>dhwanilekh</code> CLI command, or double-click <code>start_dhwanilekh.bat</code> on Windows.</p>
+
+        <h3>Android App (Kotlin + Gradle 9.9.3 + AGP 9.5.3)</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code>cd android
+.\gradlew.bat testDebugUnitTest assembleRelease</code></pre>
+        </div>
+        <p>Gradle automatically downloads the prebuilt <code>sherpa-onnx-static-link-onnxruntime-2.0.3.aar</code> during <code>preBuild</code> (no Android NDK required).</p>
+      </section>
+
+      <!-- 5. Configuration -->
+      <section id="configuration" class="doc-section" tabindex="-1">
+        <h2>5. Configuration Reference (<code>settings.json</code>)</h2>
+        <p>
+          When running from source, settings live in <code>./settings.json</code>. When running the standalone <code>DhwaniLekh.exe</code>, settings live in <code>%APPDATA%\DhwaniLekh\settings.json</code> (or place <code>settings.json</code> next to <code>DhwaniLekh.exe</code> for portable mode). Logs are saved to <code>%APPDATA%\DhwaniLekh\dhwanilekh.log</code>.
+        </p>
+
+        <div tabindex="0" role="region" aria-labelledby="tbl-config-cap" class="table-wrapper tbl-config">
+          <table>
+            <caption id="tbl-config-cap">All settings.json Configuration Options</caption>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th><code>hotkey</code></th>
+                <td><code>string</code></td>
+                <td><code>"ctrl+space"</code></td>
+                <td>Global hotkey combo to toggle recording (e.g. <code>"ctrl+alt+d"</code>, <code>"f8"</code>).</td>
+              </tr>
+              <tr>
+                <th><code>model_size</code></th>
+                <td><code>string</code></td>
+                <td><code>"base"</code></td>
+                <td>Whisper model size: <code>"tiny"</code>, <code>"base"</code>, <code>"small"</code>, <code>"medium"</code>, or <code>"large-v3"</code>.</td>
+              </tr>
+              <tr>
+                <th><code>compute_type</code></th>
+                <td><code>string</code></td>
+                <td><code>"int8"</code></td>
+                <td>Quantization precision: <code>"int8"</code> (fastest CPU), <code>"float16"</code> (GPU), or <code>"float32"</code>.</td>
+              </tr>
+              <tr>
+                <th><code>sample_rate</code></th>
+                <td><code>integer</code></td>
+                <td><code>16000</code></td>
+                <td>Audio sampling frequency in Hz (Whisper natively expects 16,000 Hz).</td>
+              </tr>
+              <tr>
+                <th><code>language</code></th>
+                <td><code>string | null</code></td>
+                <td><code>"en"</code></td>
+                <td>ISO language code (<code>"en"</code>, <code>"hi"</code>, <code>"es"</code>, etc.) or <code>null</code> for auto-detection.</td>
+              </tr>
+              <tr>
+                <th><code>paste_mode</code></th>
+                <td><code>string</code></td>
+                <td><code>"clipboard"</code></td>
+                <td><code>"clipboard"</code> (fast <code>Ctrl+V</code> paste, Unicode-safe) or <code>"typing"</code> (character typing).</td>
+              </tr>
+              <tr>
+                <th><code>speak_status</code></th>
+                <td><code>boolean</code></td>
+                <td><code>true</code></td>
+                <td>Enable or disable non-blocking <code>pyttsx3</code> spoken status alerts.</td>
+              </tr>
+              <tr>
+                <th><code>show_overlay</code></th>
+                <td><code>boolean</code></td>
+                <td><code>true</code></td>
+                <td>Show the always-on-top floating status pill overlay.</td>
+              </tr>
+              <tr>
+                <th><code>overlay_position</code></th>
+                <td><code>string</code></td>
+                <td><code>"bottom"</code></td>
+                <td>Default dock position: <code>"bottom"</code> or <code>"top"</code> (also draggable anywhere).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Spoken Punctuation -->
+      <section id="punctuation" class="doc-section" tabindex="-1">
+        <h2>6. Spoken Punctuation &amp; Cleanup Rules</h2>
+        <p>Both Windows (<code>cleaner.py</code>) and Android (<code>TextCleaner.kt</code>) run the exact same text normalization pipeline:</p>
+        <div tabindex="0" role="region" aria-labelledby="tbl-punct-cap" class="table-wrapper tbl-punct">
+          <table>
+            <caption id="tbl-punct-cap">Supported Spoken Formatting Tokens</caption>
+            <thead>
+              <tr>
+                <th>Spoken Phrase</th>
+                <th>Output</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th><code>comma</code></th>
+                <td><code>,</code></td>
+                <td><code>hello comma world</code> → <code>Hello, world.</code></td>
+              </tr>
+              <tr>
+                <th><code>period</code> / <code>full stop</code></th>
+                <td><code>.</code></td>
+                <td><code>done period</code> → <code>Done.</code></td>
+              </tr>
+              <tr>
+                <th><code>question mark</code></th>
+                <td><code>?</code></td>
+                <td><code>ready question mark</code> → <code>Ready?</code></td>
+              </tr>
+              <tr>
+                <th><code>exclamation mark</code></th>
+                <td><code>!</code></td>
+                <td><code>nice work exclamation mark</code> → <code>Nice work!</code></td>
+              </tr>
+              <tr>
+                <th><code>colon</code> / <code>semicolon</code></th>
+                <td><code>:</code> / <code>;</code></td>
+                <td><code>note colon check this</code> → <code>Note: check this.</code></td>
+              </tr>
+              <tr>
+                <th><code>new line</code> / <code>next line</code></th>
+                <td><code>\n</code></td>
+                <td><code>hi comma new line thanks</code> → <code>Hi,\nThanks.</code></td>
+              </tr>
+              <tr>
+                <th><code>new paragraph</code></th>
+                <td><code>\n\n</code></td>
+                <td>Inserts a blank line and capitalizes the next sentence.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. Architecture -->
+      <section id="architecture" class="doc-section" tabindex="-1">
+        <h2>7. Architecture &amp; Concurrency Model</h2>
+        <p>DhwaniLekh splits audio capture, speech inference, text formatting, injection, and UI rendering into decoupled components so nothing blocks the UI or keyboard hook.</p>
+
+        <div class="flow-steps">
+          <div class="flow-node"><strong>1. Trigger</strong>Global hotkey (<code>keyboard</code>) or floating pill tap toggles recording under <code>_state_lock</code>.</div>
+          <div class="flow-node"><strong>2. Capture</strong><code>AudioRecorder</code> streams 16 kHz mono float32 chunks and emits live RMS levels.</div>
+          <div class="flow-node"><strong>3. Inference</strong>Worker thread runs <code>faster-whisper</code> (<code>int8</code> + VAD) or <code>sherpa-onnx</code> on Android.</div>
+          <div class="flow-node"><strong>4. Clean</strong><code>TextCleaner</code> applies spoken punctuation, whitespace rules, and capitalization.</div>
+          <div class="flow-node"><strong>5. Deliver</strong><code>TextInjector</code> pastes via clipboard + <code>Ctrl+V</code> (Windows) or copies to clipboard (Android).</div>
+        </div>
+
+        <h3>Windows vs Android Implementation Matrix</h3>
+        <div tabindex="0" role="region" aria-labelledby="tbl-compare-cap" class="table-wrapper tbl-compare">
+          <table>
+            <caption id="tbl-compare-cap">Platform Architecture Comparison</caption>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Windows Desktop (<code>src/dhwanilekh/</code>)</th>
+                <th>Android App (<code>android/</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Language &amp; UI</th>
+                <td>Python 3.9+ &amp; DPI-aware Tkinter (<code>WS_EX_NOACTIVATE</code>)</td>
+                <td>Kotlin &amp; Android <code>WindowManager</code> (<code>TYPE_APPLICATION_OVERLAY</code>)</td>
+              </tr>
+              <tr>
+                <th>Audio Input</th>
+                <td><code>sounddevice</code> + <code>soundfile</code></td>
+                <td><code>android.media.AudioRecord</code> (16 kHz PCM16 → Float32)</td>
+              </tr>
+              <tr>
+                <th>Offline Whisper</th>
+                <td><code>faster-whisper</code> (CTranslate2 + Silero VAD)</td>
+                <td><code>sherpa-onnx</code> v2.0.3 AAR (<code>OfflineRecognizer</code>)</td>
+              </tr>
+              <tr>
+                <th>Text Delivery</th>
+                <td><code>pyperclip</code> + <code>pyautogui</code> auto-paste</td>
+                <td><code>ClipboardManager</code> auto-copy + Toast</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. File Map -->
+      <section id="file-map" class="doc-section" tabindex="-1">
+        <h2>8. Complete File-by-File Map</h2>
+        <div tabindex="0" role="region" aria-labelledby="tbl-modules-cap" class="table-wrapper tbl-modules">
+          <table>
+            <caption id="tbl-modules-cap">Windows Python &amp; Android Kotlin Source Modules</caption>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Key Symbol</th>
+                <th>Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th><code>src/dhwanilekh/app.py</code></th>
+                <td><code>DhwaniLekhApp</code></td>
+                <td>Main coordinator, hotkey listener, worker threads, consoleless stdio log redirect.</td>
+              </tr>
+              <tr>
+                <th><code>src/dhwanilekh/overlay.py</code></th>
+                <td><code>FloatingStatusOverlay</code></td>
+                <td>60 FPS smoothstep-animated pill, 7 waveform bars, drag/click, hover <code>×</code> close button.</td>
+              </tr>
+              <tr>
+                <th><code>src/dhwanilekh/audio.py</code></th>
+                <td><code>AudioRecorder</code></td>
+                <td>16 kHz microphone stream, queue buffering, RMS level metering, WAV export.</td>
+              </tr>
+              <tr>
+                <th><code>src/dhwanilekh/transcriber.py</code></th>
+                <td><code>Transcriber</code></td>
+                <td>Lazy-loaded <code>WhisperModel</code> inference with VAD filtering.</td>
+              </tr>
+              <tr>
+                <th><code>src/dhwanilekh/cleaner.py</code></th>
+                <td><code>TextCleaner</code></td>
+                <td>Spoken punctuation tokens, spacing cleanup, sentence/newline capitalization.</td>
+              </tr>
+              <tr>
+                <th><code>src/dhwanilekh/injector.py</code></th>
+                <td><code>TextInjector</code></td>
+                <td>Clipboard paste (<code>Ctrl+V</code>) or simulated keystroke typing.</td>
+              </tr>
+              <tr>
+                <th><code>src/dhwanilekh/config.py</code></th>
+                <td><code>Config</code></td>
+                <td>Dataclass settings, JSON persistence, frozen <code>%APPDATA%</code> vs portable resolution.</td>
+              </tr>
+              <tr>
+                <th><code>src/dhwanilekh/feedback.py</code></th>
+                <td><code>FeedbackService</code></td>
+                <td>Dedicated single-thread <code>pyttsx3</code> TTS queue + console announcements.</td>
+              </tr>
+              <tr>
+                <th><code>android/.../MainActivity.kt</code></th>
+                <td><code>MainActivity</code></td>
+                <td>Permissions setup, Whisper ONNX model downloader, pill launcher, dictation history.</td>
+              </tr>
+              <tr>
+                <th><code>android/.../FloatingPillService.kt</code></th>
+                <td><code>FloatingPillService</code></td>
+                <td>Foreground microphone service managing overlay window, recording, and clipboard copy.</td>
+              </tr>
+              <tr>
+                <th><code>android/.../FloatingPillView.kt</code></th>
+                <td><code>FloatingPillView</code></td>
+                <td>Custom animated Android capsule view with waveform bars and long-press <code>×</code> button.</td>
+              </tr>
+              <tr>
+                <th><code>android/.../WhisperEngine.kt</code></th>
+                <td><code>WhisperEngine</code></td>
+                <td><code>sherpa-onnx</code> offline Whisper wrapper (<code>arm64-v8a</code>, <code>armeabi-v7a</code>, <code>x86_64</code>).</td>
+              </tr>
+              <tr>
+                <th><code>android/.../ModelManager.kt</code></th>
+                <td><code>ModelManager</code></td>
+                <td>Downloads &amp; extracts <code>.tar.bz2</code> Whisper ONNX archives into app internal storage.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 9. Testing & Release -->
+      <section id="build-release" class="doc-section" tabindex="-1">
+        <h2>9. Testing, Packaging &amp; GitHub Releases</h2>
+        <h3>Automated Test Suites</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code># Python unit tests (15 tests: cleaner, config, overlay)
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+# Android unit tests (5 tests: TextCleanerTest)
+cd android
+.\gradlew.bat testDebugUnitTest</code></pre>
+        </div>
+
+        <h3>Building Distributables Locally</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button">Copy</button>
+          <pre><code># Windows .exe + portable .zip (+ Inno Setup installer if iscc is installed)
+pip install -e ".[build]"
+.\scripts\build_windows.ps1 -Version "0.1.0"
+
+# Android signed APK
+cd android
+.\gradlew.bat assembleRelease</code></pre>
+        </div>
+
+        <h3>CI/CD &amp; Semantic Versioning</h3>
+        <ul>
+          <li><strong>CI (<code>.github/workflows/ci.yml</code>)</strong>: Runs <code>flake8</code> and <code>pytest</code> on every push/PR to <code>main</code> across Python 3.10, 3.11, and 3.12.</li>
+          <li><strong>Releases (<code>.github/workflows/release.yml</code>)</strong>: Pushing a tag matching <code>v*</code> (e.g. <code>git tag v0.1.0 &amp;&amp; git push origin v0.1.0</code>) builds the Windows Installer, Windows Portable ZIP, and Android APK, then attaches all three to GitHub Releases.</li>
+          <li><strong>Versioning</strong>: Follows <code>MAJOR.MINOR.PATCH</code> (<code>0.1.0</code> → <code>0.1.1</code> patch fixes, <code>0.2.0</code> new features, <code>1.0.0</code> stable milestone).</li>
+        </ul>
+      </section>
+
+      <!-- 10. Troubleshooting -->
+      <section id="troubleshooting" class="doc-section" tabindex="-1">
+        <h2>10. Troubleshooting, Privacy &amp; Contributing</h2>
+        <ul>
+          <li><strong>Hotkey ignored inside Administrator windows</strong>: Windows isolates UIPI hooks. Run DhwaniLekh as Administrator or click the floating pill directly.</li>
+          <li><strong>First transcription takes longer</strong>: <code>faster-whisper</code> downloads and caches the model weights on first run; subsequent runs are fast and offline.</li>
+          <li><strong>Terminal ignores <code>Ctrl+V</code></strong>: Change <code>"paste_mode"</code> to <code>"typing"</code> in <code>settings.json</code>.</li>
+          <li><strong>Inspecting Windows logs</strong>: Right-click the pill → <em>Open Settings Folder</em> and open <code>dhwanilekh.log</code>.</li>
+          <li><strong>Contributing</strong>: See <a href="https://github.com/Jatin-nicon/DhwaniLekh/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>, <a href="https://github.com/Jatin-nicon/DhwaniLekh/blob/main/CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a>, <a href="https://github.com/Jatin-nicon/DhwaniLekh/blob/main/SECURITY.md">SECURITY.md</a>, and <a href="https://github.com/Jatin-nicon/DhwaniLekh/blob/main/docs/ROADMAP.md">ROADMAP.md</a>.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://github.com/Jatin-nicon/DhwaniLekh">GitHub Repository</a>
+      <a href="https://github.com/Jatin-nicon/DhwaniLekh/releases">Downloads &amp; Releases</a>
+      <a href="https://github.com/Jatin-nicon/DhwaniLekh/blob/main/docs/GUIDE.md">Full Markdown Guide</a>
+      <a href="https://github.com/Jatin-nicon/DhwaniLekh/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+      <a href="https://github.com/Jatin-nicon/DhwaniLekh/blob/main/docs/ROADMAP.md">Roadmap</a>
+      <a href="comparison.html">Comparison</a>
+    </div>
+    <p>DhwaniLekh (ध्वनिलेख) • MIT License • Built for privacy, speed, and open-source freedom.</p>
+  </footer>
+
+  <script type="module">
+    // Feature-detect Popover API polyfill only if missing (navbar guide)
+    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+      import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+    }
+
+    // Responsive navbar measurement (navbar guide)
+    const header = document.getElementById("site-header");
+    const headerInner = header?.querySelector(".header-inner");
+    const menu = document.getElementById("site-menu");
+
+    const syncNavbarLayout = () => {
+      if (!header || !headerInner || !menu) return;
+      const wasOpen = menu.matches(":popover-open");
+      header.classList.add("is-measuring", "is-wide");
+      menu.removeAttribute("popover");
+      const fits = headerInner.scrollWidth <= headerInner.clientWidth;
+      if (!fits) {
+        header.classList.remove("is-wide");
+        menu.setAttribute("popover", "auto");
+        if (wasOpen && typeof menu.showPopover === "function") {
+          try { menu.showPopover(); } catch {}
+        }
+      }
+      requestAnimationFrame(() => header.classList.remove("is-measuring"));
+    };
+
+    if (headerInner) {
+      const ro = new ResizeObserver(syncNavbarLayout);
+      ro.observe(headerInner);
+      syncNavbarLayout();
+    }
+
+    // Scrollspy navigation with native CSS scroll-target-group + IntersectionObserver fallback
+    const tocLinks = Array.from(document.querySelectorAll("#toc-nav a"));
+    const sections = Array.from(document.querySelectorAll("main section.doc-section"));
+
+    if (CSS.supports("scroll-target-group: auto")) {
+      const syncAriaCurrent = () => {
+        const currentLink = document.querySelector("#toc-nav a:target-current");
+        tocLinks.forEach((link) => {
+          link.setAttribute("aria-current", link === currentLink ? "true" : "false");
+        });
+      };
+      syncAriaCurrent();
+      document.addEventListener("scrollend", syncAriaCurrent);
+    } else if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              tocLinks.forEach((link) => {
+                const active = link.getAttribute("href") === `#${id}`;
+                link.classList.toggle("target-current", active);
+                link.setAttribute("aria-current", active ? "true" : "false");
+              });
+            }
+          }
+        },
+        { rootMargin: "-25% 0px -65% 0px", threshold: 0 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    // Sidebar TOC filter
+    const filterInput = document.getElementById("toc-filter");
+    filterInput?.addEventListener("input", () => {
+      const q = filterInput.value.trim().toLowerCase();
+      tocLinks.forEach((link) => {
+        const match = !q || link.textContent.toLowerCase().includes(q);
+        link.hidden = !match;
+      });
+    });
+
+    // Copy buttons for code snippets
+    document.querySelectorAll(".code-wrap").forEach((wrap) => {
+      const btn = wrap.querySelector(".copy-btn");
+      const code = wrap.querySelector("pre code");
+      if (!btn || !code) return;
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent || "");
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+        } catch {
+          btn.textContent = "Failed";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -13,7 +13,7 @@
 [Quickstart](#-quickstart) •
 [Usage](#-usage) •
 [Configuration](#-configuration) •
-[Architecture](#-architecture) •
+[Documentation](https://jatin-nicon.github.io/DhwaniLekh/) •
 [Roadmap](#-roadmap) •
 [Contributing](#-contributing)
 
@@ -66,7 +66,21 @@ Anyone can run DhwaniLekh without installing Python:
 
 ---
 
-### Option 2: Run From Source (Python 3.9+)
+### Option 2: Android App (`.apk`, Offline Whisper + Floating Pill)
+
+1. Download **`DhwaniLekh-...-android.apk`** from **[GitHub Releases](https://github.com/Jatin-nicon/DhwaniLekh/releases)** and install it on your Android device.
+2. Open **DhwaniLekh**, grant **Microphone** and **Display over other apps** permissions, and tap **Download Offline Model** once (e.g., *Tiny English ~112 MB*).
+3. Tap **Start Floating Pill** — tap the floating pill in any app to speak, tap again to transcribe offline and copy to clipboard for pasting! (Long-press the pill to expand and tap `×` to close, or tap **Stop Pill** in the notification.)
+
+> **Building the `.apk` from source:**
+> ```powershell
+> cd android
+> .\gradlew.bat assembleRelease
+> ```
+
+---
+
+### Option 3: Run From Source (Python 3.9+)
 
 #### Prerequisites
 
@@ -191,14 +205,19 @@ For an in-depth breakdown of module interactions and threading design, see [docs
 DhwaniLekh/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/       # Bug report & feature request templates
-│   ├── workflows/            # CI & Windows Release build workflows
+│   ├── workflows/            # CI & Release workflows (Windows & Android)
 │   └── PULL_REQUEST_TEMPLATE.md
+├── android/                  # Native Android app (Kotlin + sherpa-onnx Whisper)
+│   └── app/src/main/java/com/dhwanilekh/app/
 ├── assets/
 │   └── dhwanilekh.ico        # Windows application icon
 ├── docs/
+│   ├── index.html            # GitHub Pages interactive documentation site
+│   ├── GUIDE.md              # Complete head-to-toe project guide
 │   ├── ARCHITECTURE.md       # Technical design and pipeline details
 │   ├── COMPARISON.md         # DhwaniLekh vs Wispr Flow & alternatives
-│   └── ROADMAP.md            # Upcoming milestones and features
+│   ├── ROADMAP.md            # Upcoming milestones and features
+│   └── comparison.html       # Interactive comparison page
 ├── packaging/
 │   ├── dhwanilekh.spec       # PyInstaller standalone app configuration
 │   ├── generate_icon.py      # Generates multi-resolution .ico asset

@@ -43,3 +43,10 @@ desktop.ini
 *.wav
 *.mp3
 *.log
+
+# Android build & local SDK/AAR files
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/libs/*.aar
