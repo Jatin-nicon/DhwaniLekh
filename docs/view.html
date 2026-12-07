@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>DhwaniLekh Documentation Viewer</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #f8fafc;
+      --bg-dark: #0b1020;
+      --surface-light: #ffffff;
+      --surface-dark: #12192c;
+      --surface-alt-light: #f1f5f9;
+      --surface-alt-dark: #19233d;
+      --border-light: #cbd5e1;
+      --border-dark: #273456;
+      --text-light: #0f172a;
+      --text-dark: #f1f5f9;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --accent-light: #0284c7;
+      --accent-dark: #38bdf8;
+      --accent-soft-light: #e0f2fe;
+      --accent-soft-dark: #0c2d48;
+      --code-bg-light: #0f172a;
+      --code-bg-dark: #070b16;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+      --code-bg: var(--code-bg-light);
+      --scrollbar-thumb: #64748b;
+      --scrollbar-track: #e2e8f0;
+
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --code-bg: var(--code-bg-dark);
+        --scrollbar-thumb: #475569;
+        --scrollbar-track: #0f172a;
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+        --scrollbar-thumb: light-dark(#64748b, #475569);
+        --scrollbar-track: light-dark(#e2e8f0, #0f172a);
+      }
+
+      accent-color: var(--accent);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
+      ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      padding-inline: 1.25rem;
+    }
+
+    .header-inner {
+      max-inline-size: 82rem;
+      margin-inline: auto;
+      min-block-size: 3.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-inner > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 1.85rem;
+      block-size: 1.85rem;
+      border-radius: 0.5rem;
+      background: #111827;
+      border: 1.5px solid #38bdf8;
+      color: #38bdf8;
+      font-size: 0.9rem;
+    }
+
+    .menu-button {
+      anchor-name: --menu-button;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .site-menu {
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4.25rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: 1rem;
+      inline-size: min(80dvw, 18rem);
+      max-inline-size: calc(100dvw - 2rem);
+      max-block-size: calc(100dvh - 6rem);
+      overflow: auto;
+      margin: 0;
+      margin-block-start: 0.5rem;
+      padding: 0.5rem;
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .site-menu a {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .site-menu a:hover,
+    .site-menu a[aria-current="page"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .site-header.is-wide .menu-button { display: none; }
+    .site-header.is-wide .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      inline-size: auto;
+      max-inline-size: none;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .site-header.is-wide .site-menu::backdrop { display: none; }
+    .site-header.is-measuring * { transition: none !important; }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) { display: none; }
+    }
+
+    .docs-shell {
+      max-inline-size: 82rem;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    @media (min-width: 960px) {
+      .docs-shell {
+        grid-template-columns: 17rem minmax(0, 1fr);
+        align-items: start;
+        padding-inline: 1.5rem;
+      }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+
+    @media (min-width: 960px) {
+      .sidebar {
+        position: sticky;
+        inset-block-start: 5rem;
+        max-block-size: calc(100dvh - 6.25rem);
+        overflow: auto;
+      }
+    }
+
+    .doc-group-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0.85rem 0 0.4rem 0.5rem;
+    }
+
+    .doc-group-title:first-child {
+      margin-block-start: 0.1rem;
+    }
+
+    .doc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .doc-nav a {
+      display: block;
+      padding: 0.42rem 0.65rem;
+      border-radius: 0.5rem;
+      border-inline-start: 3px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .doc-nav a:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .doc-nav a[aria-current="page"] {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-inline-start-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .viewer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+      min-inline-size: 0;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block-end: 0.85rem;
+      margin-block-end: 1.25rem;
+      border-block-end: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .md-content h1, .md-content h2, .md-content h3, .md-content h4 {
+      line-height: 1.3;
+      margin-block: 1.5rem 0.65rem;
+    }
+
+    .md-content h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      margin-block-start: 0;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .md-content h2 {
+      font-size: 1.38rem;
+      padding-block-end: 0.35rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .md-content h3 { font-size: 1.12rem; }
+    .md-content p { margin-block: 0.75rem; }
+    .md-content ul, .md-content ol { padding-inline-start: 1.5rem; margin-block: 0.65rem; }
+    .md-content li { margin-block: 0.25rem; }
+    .md-content hr { border: 0; border-block-start: 1px solid var(--border); margin-block: 1.75rem; }
+
+    .md-content blockquote {
+      margin: 1rem 0;
+      padding: 0.7rem 1rem;
+      border-inline-start: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0.5rem;
+    }
+
+    .md-content blockquote p { margin: 0.25rem 0; }
+
+    .code-wrap {
+      position: relative;
+      margin-block: 0.9rem;
+    }
+
+    .md-content pre {
+      margin: 0;
+      padding: 1rem 3.5rem 1rem 1rem;
+      border-radius: 0.75rem;
+      background: var(--code-bg);
+      color: #e2e8f0;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color-scheme: dark;
+    }
+
+    .md-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    .md-content p code,
+    .md-content li code,
+    .md-content td code,
+    .md-content th code {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.35rem;
+    }
+
+    .copy-btn {
+      position: absolute;
+      inset-block-start: 0.55rem;
+      inset-inline-end: 0.55rem;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 0.4rem;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      margin-block: 1rem;
+    }
+
+    .md-content table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .md-content th, .md-content td {
+      padding: 0.6rem 0.85rem;
+      text-align: start;
+      vertical-align: top;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .md-content thead th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    .task-checkbox {
+      margin-inline-end: 0.45rem;
+      vertical-align: middle;
+    }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="logo-badge" aria-hidden="true">ध्व</span>
+        <span>DhwaniLekh Docs</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          Menu
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home Guide</a></li>
+          <li><a href="view.html?doc=GUIDE.md" data-doc-link="GUIDE.md">Full Guide</a></li>
+          <li><a href="view.html?doc=ARCHITECTURE.md" data-doc-link="ARCHITECTURE.md">Architecture</a></li>
+          <li><a href="comparison.html">Comparison</a></li>
+          <li><a href="view.html?doc=ROADMAP.md" data-doc-link="ROADMAP.md">Roadmap</a></li>
+          <li><a href="https://github.com/Jatin-nicon/DhwaniLekh/releases">Releases</a></li>
+          <li><a href="https://github.com/Jatin-nicon/DhwaniLekh">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" aria-label="Markdown Documents">
+      <p class="doc-group-title">Documentation</p>
+      <nav class="doc-nav" aria-label="Guide pages">
+        <a href="index.html">Overview Site</a>
+        <a href="view.html?doc=GUIDE.md" data-doc-link="GUIDE.md">GUIDE.md (Complete Guide)</a>
+        <a href="view.html?doc=ARCHITECTURE.md" data-doc-link="ARCHITECTURE.md">ARCHITECTURE.md</a>
+        <a href="view.html?doc=ROADMAP.md" data-doc-link="ROADMAP.md">ROADMAP.md</a>
+        <a href="view.html?doc=COMPARISON.md" data-doc-link="COMPARISON.md">COMPARISON.md</a>
+        <a href="comparison.html">Visual Comparison</a>
+      </nav>
+
+      <p class="doc-group-title">Project &amp; Community</p>
+      <nav class="doc-nav" aria-label="Repository markdown files">
+        <a href="view.html?doc=README.md" data-doc-link="README.md">README.md</a>
+        <a href="view.html?doc=CHANGELOG.md" data-doc-link="CHANGELOG.md">CHANGELOG.md</a>
+        <a href="view.html?doc=CONTRIBUTING.md" data-doc-link="CONTRIBUTING.md">CONTRIBUTING.md</a>
+        <a href="view.html?doc=CODE_OF_CONDUCT.md" data-doc-link="CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a>
+        <a href="view.html?doc=SECURITY.md" data-doc-link="SECURITY.md">SECURITY.md</a>
+      </nav>
+    </aside>
+
+    <main class="viewer-card">
+      <div class="viewer-toolbar">
+        <span id="doc-path-label">Loading document...</span>
+        <a id="raw-source-link" href="GUIDE.md">View raw Markdown</a>
+      </div>
+      <article id="md-root" class="md-content">
+        <p>Loading Markdown...</p>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <p>DhwaniLekh (ध्वनिलेख) • Rendered directly inside GitHub Pages • MIT License</p>
+  </footer>
+
+  <script type="module">
+    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+      import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+    }
+
+    const header = document.getElementById("site-header");
+    const headerInner = header?.querySelector(".header-inner");
+    const menu = document.getElementById("site-menu");
+
+    const syncNavbarLayout = () => {
+      if (!header || !headerInner || !menu) return;
+      const wasOpen = menu.matches(":popover-open");
+      header.classList.add("is-measuring", "is-wide");
+      menu.removeAttribute("popover");
+      if (headerInner.scrollWidth > headerInner.clientWidth) {
+        header.classList.remove("is-wide");
+        menu.setAttribute("popover", "auto");
+        if (wasOpen && typeof menu.showPopover === "function") {
+          try { menu.showPopover(); } catch {}
+        }
+      }
+      requestAnimationFrame(() => header.classList.remove("is-measuring"));
+    };
+
+    if (headerInner) {
+      new ResizeObserver(syncNavbarLayout).observe(headerInner);
+      syncNavbarLayout();
+    }
+
+    const ALLOWED_DOCS = {
+      "GUIDE.md": {
+        urls: ["./GUIDE.md"],
+        raw: "GUIDE.md",
+        title: "Complete Guide — DhwaniLekh",
+      },
+      "ARCHITECTURE.md": {
+        urls: ["./ARCHITECTURE.md"],
+        raw: "ARCHITECTURE.md",
+        title: "Architecture — DhwaniLekh",
+      },
+      "ROADMAP.md": {
+        urls: ["./ROADMAP.md"],
+        raw: "ROADMAP.md",
+        title: "Roadmap — DhwaniLekh",
+      },
+      "COMPARISON.md": {
+        urls: ["./COMPARISON.md"],
+        raw: "COMPARISON.md",
+        title: "Comparison — DhwaniLekh",
+      },
+      "README.md": {
+        urls: ["../README.md", "https://raw.githubusercontent.com/Jatin-nicon/DhwaniLekh/main/README.md"],
+        raw: "https://raw.githubusercontent.com/Jatin-nicon/DhwaniLekh/main/README.md",
+        title: "README — DhwaniLekh",
+      },
+      "CHANGELOG.md": {
+        urls: ["../CHANGELOG.md", "https://raw.githubusercontent.com/Jatin-nicon/DhwaniLekh/main/CHANGELOG.md"],
+        raw: "https://raw.githubusercontent.com/Jatin-nicon/DhwaniLekh/main/CHANGELOG.md",
+        title: "Changelog — DhwaniLekh",
+      },
+      "CONTRIBUTING.md": {
+        urls: ["../CONTRIBUTING.md", "https://raw.githubusercontent.com/Jatin-nicon/DhwaniLekh/main/CONTRIBUTING.md"],
+        raw: "https://raw.githubusercontent.com/Jatin-nicon/DhwaniLekh/main/CONTRIBUTING.md",
+        title: "Contributing — DhwaniLekh",
+      },
+      "CODE_OF_CONDUCT.md": {
+        urls: ["../CODE_OF_CONDUCT.md", "https://raw.githubusercontent.com/Jatin-nicon/DhwaniLekh/main/CODE_OF_CONDUCT.md"],
+        raw: "https://raw.githubusercontent.com/Jatin-nicon/DhwaniLekh/main/CODE_OF_CONDUCT.md",
+        title: "Code of Conduct — DhwaniLekh",
+      },
+      "SECURITY.md": {
+        urls: ["../SECURITY.md", "https://raw.githubusercontent.com/Jatin-nicon/DhwaniLekh/main/SECURITY.md"],
+        raw: "https://raw.githubusercontent.com/Jatin-nicon/DhwaniLekh/main/SECURITY.md",
+        title: "Security Policy — DhwaniLekh",
+      },
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("doc") || "GUIDE.md";
+    const docKey = Object.hasOwn(ALLOWED_DOCS, requested) ? requested : "GUIDE.md";
+    const docMeta = ALLOWED_DOCS[docKey];
+
+    document.title = docMeta.title;
+    document.getElementById("doc-path-label").textContent = `Document: ${docKey}`;
+    document.getElementById("raw-source-link").setAttribute("href", docMeta.raw);
+
+    document.querySelectorAll("[data-doc-link]").forEach((a) => {
+      if (a.getAttribute("data-doc-link") === docKey) {
+        a.setAttribute("aria-current", "page");
+      }
+    });
+
+    const slugify = (text) =>
+      text
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-");
+
+    const normalizeHref = (rawUrl) => {
+      const url = rawUrl.trim();
+      if (url.startsWith("#")) return url;
+      const baseName = url.split("#")[0].split("/").pop();
+      if (baseName && Object.hasOwn(ALLOWED_DOCS, baseName)) {
+        const hash = url.includes("#") ? `#${url.split("#")[1]}` : "";
+        return `view.html?doc=${encodeURIComponent(baseName)}${hash}`;
+      }
+      if (url === "comparison.html" || url === "./comparison.html") {
+        return "comparison.html";
+      }
+      try {
+        const parsed = new URL(url, window.location.href);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          return parsed.href;
+        }
+      } catch {}
+      return null;
+    };
+
+    // Pure DOM-building Markdown renderer (never uses innerHTML -> XSS-safe by design)
+    const appendInline = (parent, text) => {
+      const tokenRe = /(\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*)/g;
+      let lastIdx = 0;
+      let match;
+
+      while ((match = tokenRe.exec(text)) !== null) {
+        if (match.index > lastIdx) {
+          parent.append(document.createTextNode(text.slice(lastIdx, match.index)));
+        }
+
+        if (match[2] !== undefined && match[3] !== undefined) {
+          const safeHref = normalizeHref(match[3]);
+          if (safeHref) {
+            const a = document.createElement("a");
+            a.href = safeHref;
+            a.textContent = match[2];
+            parent.append(a);
+          } else {
+            parent.append(document.createTextNode(match[2]));
+          }
+        } else if (match[4] !== undefined) {
+          const code = document.createElement("code");
+          code.textContent = match[4];
+          parent.append(code);
+        } else if (match[5] !== undefined) {
+          const strong = document.createElement("strong");
+          appendInline(strong, match[5]);
+          parent.append(strong);
+        } else if (match[6] !== undefined) {
+          const em = document.createElement("em");
+          appendInline(em, match[6]);
+          parent.append(em);
+        }
+
+        lastIdx = tokenRe.lastIndex;
+      }
+
+      if (lastIdx < text.length) {
+        parent.append(document.createTextNode(text.slice(lastIdx)));
+      }
+    };
+
+    const splitTableRow = (line) => {
+      let trimmed = line.trim();
+      if (trimmed.startsWith("|")) trimmed = trimmed.slice(1);
+      if (trimmed.endsWith("|")) trimmed = trimmed.slice(0, -1);
+      return trimmed.split("|").map((cell) => cell.trim());
+    };
+
+    const isTableSeparator = (line) => {
+      const cells = splitTableRow(line);
+      return cells.length > 0 && cells.every((c) => /^:?-{3,}:?$/.test(c));
+    };
+
+    const renderMarkdownToFragment = (markdown) => {
+      const frag = document.createDocumentFragment();
+      const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          i++;
+          continue;
+        }
+
+        // Fenced code blocks
+        if (trimmed.startsWith("```")) {
+          const fenceLines = [];
+          i++;
+          while (i < lines.length && !lines[i].trim().startsWith("```")) {
+            fenceLines.push(lines[i]);
+            i++;
+          }
+          i++; // consume closing ```
+
+          const wrap = document.createElement("div");
+          wrap.className = "code-wrap";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "copy-btn";
+          btn.textContent = "Copy";
+          const pre = document.createElement("pre");
+          const code = document.createElement("code");
+          const codeText = fenceLines.join("\n");
+          code.textContent = codeText;
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(codeText);
+              btn.textContent = "Copied!";
+              setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+            } catch {
+              btn.textContent = "Failed";
+            }
+          });
+          pre.append(code);
+          wrap.append(btn, pre);
+          frag.append(wrap);
+          continue;
+        }
+
+        // Horizontal rule
+        if (/^[-*_]{3,}$/.test(trimmed)) {
+          frag.append(document.createElement("hr"));
+          i++;
+          continue;
+        }
+
+        // Headings
+        const hMatch = /^(#{1,4})\s+(.*)$/.exec(trimmed);
+        if (hMatch) {
+          const level = hMatch[1].length;
+          const h = document.createElement(`h${level}`);
+          h.id = slugify(hMatch[2]);
+          appendInline(h, hMatch[2]);
+          frag.append(h);
+          i++;
+          continue;
+        }
+
+        // Tables
+        if (
+          trimmed.includes("|") &&
+          i + 1 < lines.length &&
+          lines[i + 1].trim().includes("|") &&
+          isTableSeparator(lines[i + 1])
+        ) {
+          const headerCells = splitTableRow(line);
+          i += 2;
+          const bodyRows = [];
+          while (i < lines.length && lines[i].trim().includes("|") && lines[i].trim() !== "") {
+            bodyRows.push(splitTableRow(lines[i]));
+            i++;
+          }
+
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrapper";
+          wrap.tabIndex = 0;
+          const table = document.createElement("table");
+          const thead = document.createElement("thead");
+          const headTr = document.createElement("tr");
+          headerCells.forEach((cell) => {
+            const th = document.createElement("th");
+            appendInline(th, cell);
+            headTr.append(th);
+          });
+          thead.append(headTr);
+
+          const tbody = document.createElement("tbody");
+          bodyRows.forEach((row) => {
+            const tr = document.createElement("tr");
+            headerCells.forEach((_, idx) => {
+              const td = document.createElement("td");
+              appendInline(td, row[idx] ?? "");
+              tr.append(td);
+            });
+            tbody.append(tr);
+          });
+
+          table.append(thead, tbody);
+          wrap.append(table);
+          frag.append(wrap);
+          continue;
+        }
+
+        // Blockquotes
+        if (trimmed.startsWith(">")) {
+          const bq = document.createElement("blockquote");
+          const qLines = [];
+          while (i < lines.length && lines[i].trim().startsWith(">")) {
+            qLines.push(lines[i].trim().replace(/^>\s?/, ""));
+            i++;
+          }
+          const p = document.createElement("p");
+          appendInline(p, qLines.join(" "));
+          bq.append(p);
+          frag.append(bq);
+          continue;
+        }
+
+        // Unordered / Ordered lists
+        const isUl = /^[-*]\s+/.test(trimmed);
+        const isOl = /^\d+\.\s+/.test(trimmed);
+        if (isUl || isOl) {
+          const list = document.createElement(isOl ? "ol" : "ul");
+          const itemRe = isOl ? /^\d+\.\s+(.*)$/ : /^[-*]\s+(.*)$/;
+          while (i < lines.length) {
+            const cur = lines[i].trim();
+            const m = itemRe.exec(cur);
+            if (!m) break;
+            const li = document.createElement("li");
+            let itemText = m[1];
+            const taskMatch = /^\[(x|X| )\]\s+(.*)$/.exec(itemText);
+            if (taskMatch) {
+              const cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.className = "task-checkbox";
+              cb.disabled = true;
+              cb.checked = taskMatch[1].toLowerCase() === "x";
+              li.append(cb);
+              itemText = taskMatch[2];
+            }
+            appendInline(li, itemText);
+            list.append(li);
+            i++;
+          }
+          frag.append(list);
+          continue;
+        }
+
+        // Skip raw HTML block lines (e.g. centered div wrappers in README.md) safely
+        if (trimmed.startsWith("<") && trimmed.endsWith(">")) {
+          i++;
+          continue;
+        }
+
+        // Paragraph
+        const pLines = [];
+        while (
+          i < lines.length &&
+          lines[i].trim() !== "" &&
+          !lines[i].trim().startsWith("#") &&
+          !lines[i].trim().startsWith("```") &&
+          !lines[i].trim().startsWith(">") &&
+          !/^[-*]\s+/.test(lines[i].trim()) &&
+          !/^\d+\.\s+/.test(lines[i].trim()) &&
+          !/^[-*_]{3,}$/.test(lines[i].trim())
+        ) {
+          pLines.push(lines[i].trim());
+          i++;
+        }
+        const p = document.createElement("p");
+        appendInline(p, pLines.join(" "));
+        frag.append(p);
+      }
+
+      return frag;
+    };
+
+    const loadDoc = async () => {
+      const root = document.getElementById("md-root");
+      for (const url of docMeta.urls) {
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) continue;
+          const md = await resp.text();
+          root.replaceChildren(renderMarkdownToFragment(md));
+          if (window.location.hash) {
+            const target = document.getElementById(window.location.hash.slice(1));
+            target?.scrollIntoView();
+          }
+          return;
+        } catch {}
+      }
+      const err = document.createElement("p");
+      err.textContent = `Could not load ${docKey}. Ensure the site is served over HTTP(S) or GitHub Pages.`;
+      root.replaceChildren(err);
+    };
+
+    loadDoc();
+  </script>
+</body>
+</html>
