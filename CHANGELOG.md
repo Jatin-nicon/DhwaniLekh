@@ -7,25 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-- Standard open-source project structure with `src/dhwanilekh/` package layout.
-- Modular subsystems for audio recording, transcription, text cleanup, injection, and feedback.
-- Automated test suite for text cleanup and configuration validation.
-- GitHub Actions CI workflow for multi-version Python testing and linting.
-- Open-source community guidelines, issue templates, PR template, Code of Conduct, and Contributing guides.
-- Modern `pyproject.toml` supporting `pip install -e .`.
-
 ---
 
-## [0.1.0] - 2026-11-03
+## [0.1.0] - 2026-12-07
 
 ### Added
-- Initial MVP release of DhwaniLekh.
+- Initial MVP release of **DhwaniLekh** (`0.1.0`).
+- Standard open-source project structure (`src/dhwanilekh/`), automated tests, CI workflow, and community docs (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`).
 - Global hotkey toggle (default `Ctrl+Space`) to start and stop audio capture.
-- Local transcription pipeline using `faster-whisper`.
-- Audio capture via `sounddevice` with automatic temporary WAV persistence.
-- Basic spoken punctuation commands (e.g., "comma", "period", "question mark", "new line").
-- Automatic clipboard paste and typing injection into active desktop applications.
-- Text-to-speech audio status feedback via `pyttsx3`.
-- Configuration persistence with `settings.json`.
-
+- Local offline speech-to-text transcription using `faster-whisper` (`int8` quantized CPU inference with VAD).
+- Non-blocking microphone capture via `sounddevice` with real-time RMS audio level tracking.
+- Wispr Flow-style floating status pill overlay (`FloatingStatusOverlay`) with:
+  - Compact resting pill that smoothly expands on hover or active dictation.
+  - Real-time audio-reactive waveform bars while listening.
+  - Visible `×` close button on hover and right-click quick menu (`Start / Stop Listening`, `Reset Position`, `Open Settings Folder`, `Quit DhwaniLekh`).
+- Spoken punctuation commands (e.g., "comma", "period", "question mark", "new line", "new paragraph") and smart capitalization.
+- Automatic clipboard paste (`Ctrl+V`) and keystroke typing injection into active desktop applications.
+- Non-blocking text-to-speech status feedback via `pyttsx3`.
+- Standalone Windows desktop packaging (`DhwaniLekh.exe`, portable ZIP, and Inno Setup installer) with automated GitHub Releases workflow.
