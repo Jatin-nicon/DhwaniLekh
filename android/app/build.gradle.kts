@@ -36,8 +36,8 @@ android {
         applicationId = "com.dhwanilekh.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = (project.findProperty("versionCode")?.toString()?.toIntOrNull()) ?: 5
-        versionName = (project.findProperty("versionName")?.toString()) ?: "0.3.1"
+        versionCode = (project.findProperty("versionCode")?.toString()?.toIntOrNull()) ?: 6
+        versionName = (project.findProperty("versionName")?.toString()) ?: "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

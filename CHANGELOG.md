@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.0] - 2026-12-26
+
+### Changed
+- Promoted the local-first Windows desktop (`.exe` / installer) and Android (`.apk`) voice-to-text dictation release (`v0.3.1`) as the DhwaniLekh `1.0.0` baseline release.
+
+---
+
 ## [0.3.1] - 2026-12-07
 
 ### Fixed
